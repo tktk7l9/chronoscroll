@@ -1,8 +1,8 @@
 /**
  * The data-scale numbers that README.md quotes, derived from the shipped data so that they cannot drift.
  * pipeline/content.test.ts fails while a number is stale; `npx tsx pipeline/run/readme-stats.ts --write` rewrites
- * them, and the monthly data refresh runs it before the tests. The per-collection list of the データ規模 section is
- * only checked (its names and order are written by hand).
+ * them, and the monthly data refresh runs it before the tests. The per-collection list of the データ規模 section keeps
+ * its hand-written short labels; syncCollectionList rewrites only its numbers and order.
  */
 import type { NewsEvent } from '../../src/lib/types.ts';
 
@@ -155,4 +155,67 @@ export function syncReadme(text: string, stats: ReadmeStats, fields: readonly Re
 		}
 	}
 	return { text: out, mismatches, missing, listProblems };
+}
+
+/** One collection as the per-collection list needs it (static/data/collections.json) */
+export interface CollectionCount {
+	title: string;
+	count: number;
+}
+
+export interface CollectionListSync {
+	/** The README with the list rewritten (unchanged when there are problems) */
+	text: string;
+	/** What changed beyond the numbers, for the log: collections added (with their full title) or removed */
+	notes: string[];
+	/** Labels the rewrite cannot place; the list is left as it is */
+	problems: string[];
+}
+
+const LIST_PATTERN = /(特集: \*\*\d+本 \/ [\d,]+件\*\*（)([^。\n]*)(。)/;
+
+/** 「AI/コンピューティング」 is written for 「AI・コンピューティングの歴史」: compare with the slash as a middle dot */
+const normalizeLabel = (s: string): string => s.replace(/[/／]/g, '・');
+
+/**
+ * Rewrite the numbers of the hand-written per-collection list and put it back in order (largest first;
+ * equal counts keep their order in the README), keeping the short labels written by hand.
+ * A label stands for the collection whose title starts with it (「中国」→「中国の近現代」); an exact title wins
+ * when several start with it. A collection the list does not name is added with its full title (shorten it by
+ * hand later), and a label no collection matches anymore is dropped. Before this the monthly refresh of
+ * 2026-11-02 stopped at 「edit the list in README.md by hand」 when the counts moved and shipped nothing.
+ */
+export function syncCollectionList(text: string, collections: readonly CollectionCount[]): CollectionListSync {
+	const m = LIST_PATTERN.exec(text);
+	if (!m) return { text, notes: [], problems: ['the per-collection list was not found'] };
+	const labels = [...m[2].matchAll(/(.+?)\d+(?:・|$)/g)].map((x) => x[1]);
+	const used = new Set<CollectionCount>();
+	const items: { label: string; count: number }[] = [];
+	const notes: string[] = [];
+	const problems: string[] = [];
+	for (const label of labels) {
+		const key = normalizeLabel(label);
+		const hits = collections.filter((c) => normalizeLabel(c.title).startsWith(key));
+		const exact = hits.filter((c) => normalizeLabel(c.title) === key);
+		const hit = exact.length === 1 ? exact[0] : hits.length === 1 ? hits[0] : undefined;
+		if (hits.length === 0) {
+			notes.push(`removed 「${label}」 (no collection title starts with it)`);
+		} else if (!hit) {
+			problems.push(`「${label}」 matches ${hits.length} collections (${hits.map((c) => c.title).join(', ')})`);
+		} else if (used.has(hit)) {
+			problems.push(`「${label}」 names 「${hit.title}」 a second time`);
+		} else {
+			used.add(hit);
+			items.push({ label, count: hit.count });
+		}
+	}
+	for (const c of collections) {
+		if (used.has(c)) continue;
+		notes.push(`added 「${c.title}」 with its full title (shorten the label by hand if needed)`);
+		items.push({ label: c.title, count: c.count });
+	}
+	if (problems.length > 0) return { text, notes: [], problems };
+	items.sort((a, b) => b.count - a.count);
+	const list = items.map((i) => `${i.label}${i.count}`).join('・');
+	return { text: text.replace(LIST_PATTERN, (_, open: string, _body, close: string) => `${open}${list}${close}`), notes, problems };
 }

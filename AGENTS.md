@@ -86,6 +86,9 @@ It shows domestic and international news from 1829 to the present, with an impor
   Do not use `export let` or `$:` reactive statements. Events are `onclick={...}` (not `on:click`).
 - There is no svelte.config.js; the adapter etc. are consolidated in **the sveltekit() options in vite.config.ts**.
 - Transitions are WAAPI-based and compatible with the strict CSP (do not inject style tags).
+- **TypeScript 7** (the Go compiler, no JavaScript API). svelte-check checks `.svelte` files through the
+  `contentMappers` entry in `tsconfig.json` (`@sveltejs/ts-content-mapper`); without it TypeScript 7 skips every
+  Svelte file and each `import './X.svelte'` in the tests fails with TS2307. Keep the entry and the package together.
 
 ## Testing policy (lib 100%, UI gated)
 - `src/lib/*.ts` (pure logic) and `pipeline/lib/**` (pure functions for parsing, scoring, etc.) are under a
@@ -99,11 +102,15 @@ It shows domestic and international news from 1829 to the present, with an impor
 - Isolate code that touches the network in `pipeline/run/`, and test the logic with fixtures.
 - The data-scale numbers that README.md quotes (events, images, related links, curated entries, collections) are
   checked against the committed data by `pipeline/content.test.ts`. After changing the data or the content files,
-  run `npx tsx pipeline/run/readme-stats.ts --write` (the monthly data refresh runs it too); the per-collection
-  list under データ規模 is written by hand and only checked.
+  run `npx tsx pipeline/run/readme-stats.ts --write` (the monthly data refresh runs it too). The per-collection
+  list under データ規模 keeps hand-written short labels (each one a prefix of its collection title); `--write`
+  rewrites only its numbers and order, adds a new collection under its full title (shorten it by hand) and
+  drops a label that matches no collection.
 - `pipeline/run/api.ts` and `build.ts` are written with **Effect 4** (`effect`, devDependency only; nothing ships to the browser).
   API failures are typed (`HttpError` / `ApiError` / `NetworkError`), retries are an Effect `Schedule` whose delays come from
   `retryDelayMs` in `pipeline/lib/throttle.ts` (change the backoff there, not in the schedule), and waits go through `Clock`.
+  maxlag gets its own budget (`retryBudget`: 60 retries, about an hour), because Wikidata counts the query service
+  lag in maxlag and it can stay high for a long time (the 2026-12-02 refresh gave up after 6 retries).
   `pipeline/run/api.test.ts` checks the retry timing on `TestClock` with a stubbed `Fetch` reference, so no test waits in real time.
 
 ## Security / publishing
