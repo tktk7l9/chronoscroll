@@ -86,6 +86,9 @@ It shows domestic and international news from 1829 to the present, with an impor
   Do not use `export let` or `$:` reactive statements. Events are `onclick={...}` (not `on:click`).
 - There is no svelte.config.js; the adapter etc. are consolidated in **the sveltekit() options in vite.config.ts**.
 - Transitions are WAAPI-based and compatible with the strict CSP (do not inject style tags).
+- **TypeScript 7** (the Go compiler, no JavaScript API). svelte-check checks `.svelte` files through the
+  `contentMappers` entry in `tsconfig.json` (`@sveltejs/ts-content-mapper`); without it TypeScript 7 skips every
+  Svelte file and each `import './X.svelte'` in the tests fails with TS2307. Keep the entry and the package together.
 
 ## Testing policy (lib 100%, UI gated)
 - `src/lib/*.ts` (pure logic) and `pipeline/lib/**` (pure functions for parsing, scoring, etc.) are under a
