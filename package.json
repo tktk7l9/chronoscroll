@@ -19,8 +19,8 @@
     "deploy:check": "echo assets: $(find build -type f | wc -l) / pages: $(ls build-e | wc -l)"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "^3.1189.0",
-    "@cloudflare/workers-types": "^5.20261210.1",
+    "@aws-sdk/client-s3": "^3.1193.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@sveltejs/adapter-static": "^4.0.0",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/ts-content-mapper": "^0.2.1",
@@ -34,14 +34,14 @@
     "effect": "^4.2.1",
     "js-yaml": "^5.6.0",
     "jsdom": "^31.3.0",
-    "playwright-core": "^1.66.0",
-    "svelte": "^5.60.2",
+    "playwright-core": "^1.66.1",
+    "svelte": "^5.61.1",
     "svelte-check": "^4.8.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.0.0",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
     "minisearch": "^7.2.0"
