@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { nextDelay, retryDelayMs, isRetryableError } from './throttle.ts';
+import {
+	isRetryableError,
+	MAXLAG_MAX_ATTEMPTS,
+	nextDelay,
+	RETRY_MAX_ATTEMPTS,
+	retryBudget,
+	retryDelayMs,
+} from './throttle.ts';
 
 describe('nextDelay', () => {
 	it('no wait when the interval has passed', () => {
@@ -41,6 +48,23 @@ describe('retryDelayMs', () => {
 	it('ignores an invalid Retry-After', () => {
 		expect(retryDelayMs(0, NaN)).toBe(2000);
 		expect(retryDelayMs(0, -5)).toBe(2000);
+	});
+});
+
+describe('retryDelayMs with a larger budget', () => {
+	it('keeps waiting at the 60s cap until the budget runs out', () => {
+		expect(retryDelayMs(6, undefined, 60)).toBe(60000);
+		expect(retryDelayMs(59, undefined, 60)).toBe(60000);
+		expect(retryDelayMs(60, undefined, 60)).toBeNull();
+	});
+});
+
+describe('retryBudget', () => {
+	it('gives maxlag about an hour and everything else 6 retries', () => {
+		expect(retryBudget('maxlag')).toBe(MAXLAG_MAX_ATTEMPTS);
+		expect(MAXLAG_MAX_ATTEMPTS).toBe(60);
+		expect(retryBudget('HTTP 429')).toBe(RETRY_MAX_ATTEMPTS);
+		expect(retryBudget('fetch failed')).toBe(RETRY_MAX_ATTEMPTS);
 	});
 });
 

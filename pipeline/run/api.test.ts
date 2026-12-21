@@ -99,12 +99,38 @@ describe('apiPost', () => {
 		expect(calls).toHaveLength(7);
 	});
 
+	it('keeps retrying maxlag for up to 60 retries, then gives up', async () => {
+		const { impl, calls } = scriptedFetch([{ status: 200, body: { error: { code: 'maxlag' } } }]);
+		const program = Effect.gen(function* () {
+			const fiber = yield* Effect.forkChild(Effect.flip(apiPost('https://x.test/api', {})));
+			for (let i = 0; i < 62; i++) yield* advance(60_000);
+			return yield* Fiber.join(fiber);
+		});
+		const error = await run(program, impl);
+		expect(error).toMatchObject({ _tag: 'ApiError', code: 'maxlag' });
+		expect(calls).toHaveLength(61);
+	});
+
+	it('succeeds when maxlag clears after more than 6 retries', async () => {
+		const maxlag = { status: 200, body: { error: { code: 'maxlag' } } };
+		const { impl, calls } = scriptedFetch([...Array(10).fill(maxlag), { status: 200, body: { ok: 1 } }]);
+		const program = Effect.gen(function* () {
+			const fiber = yield* Effect.forkChild(apiPost('https://x.test/api', {}));
+			for (let i = 0; i < 12; i++) yield* advance(60_000);
+			return yield* Fiber.join(fiber);
+		});
+		await expect(run(program, impl)).resolves.toEqual({ ok: 1 });
+		expect(calls).toHaveLength(11);
+	});
+
 	it('does not retry an API error such as missingtitle', async () => {
 		const { impl, calls } = scriptedFetch([{ status: 200, body: { error: { code: 'missingtitle', info: 'x' } } }]);
 		const error = await run(Effect.flip(apiPost('https://x.test/api', {})), impl);
 		expect(error).toMatchObject({ _tag: 'ApiError', code: 'missingtitle' });
 		expect(error.message).toBe('API error: missingtitle x');
 		expect(calls).toHaveLength(1);
+		// No "retry 1 (waiting ...)" line for a retry that never happens
+		expect(console.warn).not.toHaveBeenCalled();
 	});
 
 	it('does not retry a 404', async () => {

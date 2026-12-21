@@ -3,6 +3,7 @@ import {
 	collectionListCounts,
 	computeReadmeStats,
 	formatCount,
+	syncCollectionList,
 	syncReadme,
 	type ReadmeField,
 	type ReadmeStats,
@@ -109,5 +110,90 @@ describe('syncReadme', () => {
 		const r = syncReadme(README, STATS, fields);
 		expect(r.mismatches).toEqual([{ field: 'only', found: '4,000', expected: '1' }]);
 		expect(r.text).toContain('画像付きイベント: 1件');
+	});
+});
+
+describe('syncCollectionList', () => {
+	const LINE = '- 特集: **3本 / 20件**（アニメ10・将棋・囲碁・チェス7・写真とカメラ3。うち6件は新規執筆）';
+	const COLLECTIONS = [
+		{ title: 'アニメの歴史', count: 10 },
+		{ title: '将棋・囲碁・チェスの歴史', count: 7 },
+		{ title: '写真とカメラの歴史', count: 3 },
+	];
+
+	it('leaves an up-to-date list as it is', () => {
+		expect(syncCollectionList(LINE, COLLECTIONS)).toEqual({ text: LINE, notes: [], problems: [] });
+	});
+
+	it('rewrites the numbers by title prefix and re-sorts, keeping the short labels', () => {
+		const moved = [
+			{ title: 'アニメの歴史', count: 2 },
+			{ title: '将棋・囲碁・チェスの歴史', count: 7 },
+			{ title: '写真とカメラの歴史', count: 9 },
+		];
+		const r = syncCollectionList(LINE, moved);
+		expect(r.text).toBe('- 特集: **3本 / 20件**（写真とカメラ9・将棋・囲碁・チェス7・アニメ2。うち6件は新規執筆）');
+		expect(r.problems).toEqual([]);
+		expect(collectionListCounts(r.text)).toEqual([9, 7, 2]);
+	});
+
+	it('keeps the README order for equal counts and reads a slash as a middle dot', () => {
+		const line = '- 特集: **2本 / 8件**（AI/コンピューティング4・オリンピック／パラリンピック4。）';
+		const r = syncCollectionList(line, [
+			{ title: 'オリンピック・パラリンピックの歴史', count: 4 },
+			{ title: 'AI・コンピューティングの歴史', count: 4 },
+		]);
+		expect(r).toEqual({ text: line, notes: [], problems: [] });
+	});
+
+	it('adds an unlisted collection with its full title and drops a label that matches nothing', () => {
+		const r = syncCollectionList(LINE, [
+			{ title: 'アニメの歴史', count: 10 },
+			{ title: '将棋・囲碁・チェスの歴史', count: 7 },
+			{ title: '鉄道の歴史', count: 5 },
+		]);
+		expect(r.text).toBe('- 特集: **3本 / 20件**（アニメ10・将棋・囲碁・チェス7・鉄道の歴史5。うち6件は新規執筆）');
+		expect(r.notes).toEqual([
+			'removed 「写真とカメラ」 (no collection title starts with it)',
+			'added 「鉄道の歴史」 with its full title (shorten the label by hand if needed)',
+		]);
+		expect(r.problems).toEqual([]);
+	});
+
+	it('prefers the exact title when several titles start with a label', () => {
+		const line = '- 特集: **2本 / 5件**（中国3・中国の近現代2。）';
+		const r = syncCollectionList(line, [
+			{ title: '中国の近現代', count: 4 },
+			{ title: '中国', count: 1 },
+		]);
+		expect(r.problems).toEqual([]);
+		expect(r.text).toBe('- 特集: **2本 / 5件**（中国の近現代4・中国1。）');
+	});
+
+	it('leaves the list alone when a label is ambiguous or names a collection twice', () => {
+		const ambiguous = '- 特集: **2本 / 5件**（日本3・沖縄2。）';
+		expect(
+			syncCollectionList(ambiguous, [
+				{ title: '日本の災害', count: 3 },
+				{ title: '日本の鉄道', count: 1 },
+				{ title: '沖縄の歴史', count: 2 },
+			]),
+		).toEqual({
+			text: ambiguous,
+			notes: [],
+			problems: ['「日本」 matches 2 collections (日本の災害, 日本の鉄道)'],
+		});
+		const twice = '- 特集: **2本 / 5件**（沖縄3・沖縄の歴史2。）';
+		expect(syncCollectionList(twice, [{ title: '沖縄の歴史', count: 2 }]).problems).toEqual([
+			'「沖縄の歴史」 names 「沖縄の歴史」 a second time',
+		]);
+	});
+
+	it('reports a missing list', () => {
+		expect(syncCollectionList('no list here', COLLECTIONS)).toEqual({
+			text: 'no list here',
+			notes: [],
+			problems: ['the per-collection list was not found'],
+		});
 	});
 });

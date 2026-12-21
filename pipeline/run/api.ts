@@ -5,7 +5,13 @@
  *   them on TestClock, and fetch is a Context.Reference that tests can replace
  */
 import { Clock, Console, Context, Data, Duration, Effect, Schedule } from 'effect';
-import { isRetryableError, nextDelay, RETRY_MAX_ATTEMPTS, retryDelayMs } from '../lib/throttle.ts';
+import {
+	isRetryableError,
+	MAXLAG_MAX_ATTEMPTS,
+	nextDelay,
+	retryBudget,
+	retryDelayMs,
+} from '../lib/throttle.ts';
 
 const UA = 'chronoscroll-pipeline/0.1 (https://github.com/tktk7l9/chronoscroll)';
 const MIN_INTERVAL_MS = 150;
@@ -110,15 +116,22 @@ const postOnce = (endpoint: string, body: string): Effect.Effect<unknown, WikiEr
 	);
 
 /**
- * Retry policy: at most RETRY_MAX_ATTEMPTS retries, each delay taken from retryDelayMs (the
- * tested pure function) so Retry-After and the backoff caps stay in one place.
+ * Retry policy: only retryable errors (isRetryableError), each within its own budget (retryBudget:
+ * 6 retries, or 60 for maxlag), each delay taken from retryDelayMs (the tested pure function) so
+ * Retry-After and the backoff caps stay in one place.
  * attempt in the schedule metadata starts at 1, retryDelayMs counts from 0.
+ * The filter sits inside the schedule, before the tap: with `Effect.retry({ while })` the schedule
+ * stepped first, so every missingtitle logged a "retry 1 (waiting 2000ms)" that never happened.
  */
-const retryPolicy = Schedule.recurs(RETRY_MAX_ATTEMPTS).pipe(
+const retryPolicy = Schedule.recurs(MAXLAG_MAX_ATTEMPTS).pipe(
 	Schedule.setInputType<WikiError>(),
+	Schedule.while(
+		({ attempt, input }) =>
+			isRetryableError(input.message) && attempt <= retryBudget(input.message),
+	),
 	Schedule.modifyDelay(({ attempt, input }) => {
 		const retryAfterSec = input._tag === 'HttpError' ? input.retryAfterSec : undefined;
-		return Effect.succeed(retryDelayMs(attempt - 1, retryAfterSec) ?? 0);
+		return Effect.succeed(retryDelayMs(attempt - 1, retryAfterSec, retryBudget(input.message)) ?? 0);
 	}),
 	Schedule.tap(({ attempt, input, duration }) =>
 		Console.warn(`  retry ${attempt} (waiting ${Duration.toMillis(duration)}ms): Error: ${input.message}`),
@@ -130,13 +143,8 @@ export const apiPost = (
 	params: Record<string, string>,
 ): Effect.Effect<unknown, WikiError> => {
 	const body = new URLSearchParams({ ...params, format: 'json', formatversion: '2', maxlag: '5' });
-	return postOnce(endpoint, body.toString()).pipe(
-		Effect.retry({
-			// Missing pages (missingtitle) etc. are the same no matter how often we retry = give up immediately
-			while: (e) => isRetryableError(e.message),
-			schedule: retryPolicy,
-		}),
-	);
+	// Missing pages (missingtitle) etc. are the same no matter how often we retry = retryPolicy gives up immediately
+	return postOnce(endpoint, body.toString()).pipe(Effect.retry(retryPolicy));
 };
 
 const JA_WIKI_API = 'https://ja.wikipedia.org/w/api.php';
