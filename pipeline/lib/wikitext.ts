@@ -192,7 +192,7 @@ export function parseBulletLine(
 	// season prefixes such as 「夏 - 」, and the 「日付不明 - 」 (date unknown) marker
 	body = body.replace(new RegExp(`^(?:\\[\\[)?\\d{1,2}月\\d{1,2}日(?:\\]\\])?\\s*${SEP}\\s*`), '');
 	body = body.replace(
-		new RegExp(`^(春|夏|秋|冬|年初|年央|年末|上半期|下半期|日付不明)\\s*${SEP}\\s*`),
+		new RegExp(`^(春|夏|秋|冬|年初|年央|年末|上半期|下半期|月内|日付不明)\\s*${SEP}\\s*`),
 		'',
 	);
 

@@ -196,6 +196,7 @@ describe('parseBulletLine', () => {
 
 	it('removes a season prefix from the text', () => {
 		expect(parseBulletLine('夏 - 何かが流行した。', 1932, null)?.text).toBe('何かが流行した。');
+		expect(parseBulletLine('月内 - 推計が発表される。', 2023, 4)?.text).toBe('推計が発表される。');
 	});
 
 	it('takes a 【region】 tag as a region hint and removes it from the text', () => {
