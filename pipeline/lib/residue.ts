@@ -86,6 +86,7 @@ export const RESIDUE_PATTERNS: readonly ResiduePattern[] = [
 		description: 'a bare date with no event text (the parent line of nested events)',
 		re: /^(?:\d{1,2}月)?\d{1,2}日(?:[・、〜～\-–−]\s*(?:\d{1,2}月)?\d{1,2}日)?。?$/,
 	},
+	{ name: 'external_link', description: 'an external link shown as wikitext (「[https://… 表示名]」)', re: /\[https?:/ },
 	{ name: 'interlanguage_link', description: '「:en:…」, a link to another Wikipedia shown as text', re: /:[a-z]{2,3}:/ },
 	{
 		name: 'lost_word',

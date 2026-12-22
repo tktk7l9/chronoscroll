@@ -91,7 +91,7 @@
 - { id: 1970-10-10-2b481dcd, importance: 80 }   # フィジー独立
 - { id: 1973-01-23-12afd65c, importance: 88 }   # ベトナム和平仮調印
 - { id: 1974-04-11-fc48ea52, importance: 88 }   # ガッツ石松
-- { id: 1975-04-05-dd5124d9, importance: 85 }   # ゴレンジャー放送開始
+- { id: 1975-04-05-2d023a3d, importance: 85 }   # ゴレンジャー放送開始
 - { id: 1975-07-12-459bf080, importance: 70 }   # サントメ・プリンシペ独立
 - { id: 1977-10-01-69b10bb8, importance: 88 }   # ペレ引退
 - { id: 1978-07-13-52353d14, importance: 60 }   # アフリカ競技大会
@@ -113,7 +113,7 @@
 - { id: 1993-11-04-884ff044, importance: 60 }   # スワジランド首相
 - { id: 1994-06-15-800504dd, importance: 70 }   # イスラエル・バチカン国交
 - { id: 1995-01-01-c0ab602d, importance: 90 }   # スーチー軟禁解除
-- { id: 1996-01-08-9156efdc, importance: 92 }   # 名探偵コナン放送開始
+- { id: 1996-01-08-1d95eb96, importance: 92 }   # 名探偵コナン放送開始
 - { id: 1997-02-10-f8f3c012, importance: 92 }   # 神戸連続児童殺傷(発端)
 - { id: 1998-03-19-fd2bd472, importance: 80 }   # インド人民党政権
 - { id: 2000-08-23-33d7624e, importance: 75 }   # ガルフ・エア墜落
@@ -152,7 +152,7 @@
 - { id: 2011-02-02-05778fd9, importance: 88 }   # 系外惑星候補1200
 - { id: 2011-02-06-5f82642f, importance: 75 }   # スーダン民兵反乱
 - { id: 2012-05-06-bff210e0, importance: 80 }   # オランド当選
-- { id: 2012-05-20-1defe5a8, importance: 93 }   # 金環日食2012
+- { id: 2012-05-20-765d44bf, importance: 93 }   # 金環日食2012
 - { id: 2012-11-28-35f3e1e6, importance: 55 }   # 半影月食
 - { id: 2013-05-23-38fd3cc7, importance: 80 }   # J-PARC漏洩
 - { id: 2013-07-24-115d1476, importance: 80 }   # サンティアゴ列車脱線
