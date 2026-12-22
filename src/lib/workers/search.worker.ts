@@ -1,10 +1,10 @@
 /**
  * Full-text search worker (IO layer, excluded from the coverage gate).
  * Fetches search.json on the first query (or a warm-up request sent when the search box
- * gains focus) and builds the MiniSearch index. A failed fetch is retried on a later query.
+ * gains focus) and builds the index (search-index.ts). A failed fetch is retried on a later query.
  */
-import type MiniSearch from 'minisearch';
-import { buildSearchIndex, runQuery, type SearchDoc, type SearchHit } from '../search.ts';
+import type { SearchDoc, SearchHit } from '../search.ts';
+import { buildSearchIndex, runQuery, type SearchIndex } from '../search-index.ts';
 
 export type SearchRequest =
 	| { seq: number; query: string }
@@ -16,8 +16,7 @@ export type SearchResponse =
 	| { seq: number; status: 'loading' }
 	| { seq: number; status: 'error'; message: string };
 
-let mini: MiniSearch | null = null;
-let docsById: Map<string, SearchDoc> | null = null;
+let index: SearchIndex | null = null;
 let loading: Promise<void> | null = null;
 
 /** Retry backoff after a failed index load: 0.5s, 1s, 2s, ... capped at 8s */
@@ -31,9 +30,7 @@ async function loadIndex(): Promise<void> {
 	if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
 	const res = await fetch('/data/search.json');
 	if (!res.ok) throw new Error(`search.json: HTTP ${res.status}`);
-	const docs = (await res.json()) as SearchDoc[];
-	docsById = new Map(docs.map((d) => [d[0], d]));
-	mini = buildSearchIndex(docs);
+	index = buildSearchIndex((await res.json()) as SearchDoc[]);
 	failures = 0;
 }
 
@@ -60,11 +57,11 @@ self.onmessage = (e: MessageEvent<SearchRequest>) => {
 	const { seq, query } = e.data;
 	void (async () => {
 		try {
-			if (!mini) {
+			if (!index) {
 				postMessage({ seq, status: 'loading' } satisfies SearchResponse);
 				await ensureIndex();
 			}
-			const hits = runQuery(mini!, docsById!, query);
+			const hits = runQuery(index!, query);
 			postMessage({ seq, status: 'ready', hits } satisfies SearchResponse);
 		} catch (err) {
 			postMessage({ seq, status: 'error', message: String(err) } satisfies SearchResponse);
