@@ -155,6 +155,12 @@ describe('parseBulletLine', () => {
 		expect(parseBulletLine('', 1900, null)).toBeNull();
 		expect(parseBulletLine('{{main|1964年の日本}}', 1964, null)).toBeNull();
 		expect(parseBulletLine('[[ファイル:foo.jpg|thumb]]', 1964, 1)).toBeNull();
+		expect(parseBulletLine('{{要出典}}。', 1975, null)).toBeNull();
+	});
+
+	it('null for a bare date', () => {
+		expect(parseBulletLine('[[4月18日]] - [[4月23日]]', 2008, 4)).toBeNull();
+		expect(parseBulletLine('13日', 2016, null)).toBeNull();
 	});
 
 	it('null for an invalid month/day', () => {
@@ -220,6 +226,20 @@ describe('parseDateOnly', () => {
 		expect(parseDateOnly('10月1日:')).toEqual({ month: 10, day: 1, precision: 'day' });
 	});
 
+	it('takes the month from the section for a line that is only a day', () => {
+		expect(parseDateOnly('13日', 1)).toEqual({ month: 1, day: 13, precision: 'day' });
+		expect(parseDateOnly('[[1月13日|13日]] -', 1)).toEqual({ month: 1, day: 13, precision: 'day' });
+		expect(parseDateOnly('13日')).toBeNull();
+		expect(parseDateOnly('32日', 1)).toBeNull();
+	});
+
+	it('keeps the start date of a range', () => {
+		expect(parseDateOnly('[[6月5日]]・[[6月6日|6日]]')).toEqual({ month: 6, day: 5, precision: 'day' });
+		expect(parseDateOnly('[[4月18日]] - [[4月23日]]')).toEqual({ month: 4, day: 18, precision: 'day' });
+		expect(parseDateOnly('5日〜6日', 6)).toEqual({ month: 6, day: 5, precision: 'day' });
+		expect(parseDateOnly('13月5日・6日')).toBeNull();
+	});
+
 	it('null for lines with text or invalid dates', () => {
 		expect(parseDateOnly('[[10月1日]] - 何かが起きた。')).toBeNull();
 		expect(parseDateOnly('[[13月1日]]')).toBeNull();
@@ -253,6 +273,14 @@ describe('parseYearPage', () => {
 		'== 誕生 ==',
 		'* [[1月1日]] - 誰かが生まれた。',
 	].join('\n');
+
+	it('gives the events nested under a day-only line that day (2016 and 2017 pages)', () => {
+		const wt = '== できごと ==\n=== 1月 ===\n* 13日\n** [[伊勢志摩サミット|サミット]]の準備が始まる。\n** 別のできごと。\n* 24日 ';
+		expect(parseYearPage(wt, 2016).map((e) => [e.month, e.day, e.precision, e.text])).toEqual([
+			[1, 13, 'day', 'サミットの準備が始まる。'],
+			[1, 13, 'day', '別のできごと。'],
+		]);
+	});
 
 	it('handles month headings, nesting, comments and other sections', () => {
 		const events = parseYearPage(page, 1964);

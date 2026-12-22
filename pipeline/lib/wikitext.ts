@@ -113,14 +113,18 @@ export interface ForcedDate {
 	precision: RawEvent['precision'];
 }
 
-/** Whether the line is date-only, like 「[[10月1日]]」 or 「[[3月]] -」 (parent of multiple same-day events). Also handles unlinked dates */
-export function parseDateOnly(stripped: string): ForcedDate | null {
+/**
+ * Whether the line is date-only, like 「[[10月1日]]」 or 「[[3月]] -」 (parent of multiple same-day events). Also handles
+ * unlinked dates, a day without its month under a month heading (「13日」 on the 2016 and 2017 pages) and a range
+ * (「[[6月5日]]・[[6月6日|6日]]」), which keeps its start date.
+ */
+export function parseDateOnly(stripped: string, sectionMonth: number | null = null): ForcedDate | null {
 	const m = stripped.match(
 		new RegExp(
 			`^(?:\\[\\[)?(\\d{1,2})月(?:(\\d{1,2})日)?(\\s*\\(旧暦\\))?(?:\\]\\])?\\s*${SEP}?\\s*$`,
 		),
 	);
-	if (!m) return null;
+	if (!m) return parseDayOrRangeOnly(stripped, sectionMonth);
 	const month = Number(m[1]);
 	if (month < 1 || month > 12) return null;
 	if (m[2] !== undefined) {
@@ -130,6 +134,20 @@ export function parseDateOnly(stripped: string): ForcedDate | null {
 		return { month, day, precision: m[3] ? 'month' : 'day' };
 	}
 	return { month, day: null, precision: 'month' };
+}
+
+/** The forms of a date-only line that carry no month or a second date (see parseDateOnly) */
+function parseDayOrRangeOnly(stripped: string, sectionMonth: number | null): ForcedDate | null {
+	const m = replaceLinks(stripped).text.match(
+		new RegExp(
+			`^(?:(\\d{1,2})月)?(\\d{1,2})日(?:\\s*(?:${SEP}|[・、〜～~]|から)\\s*(?:\\d{1,2}月)?\\d{1,2}日)?\\s*${SEP}?\\s*$`,
+		),
+	);
+	if (!m) return null;
+	const month = m[1] === undefined ? sectionMonth : Number(m[1]);
+	const day = Number(m[2]);
+	if (month === null || month < 1 || month > 12 || day < 1 || day > 31) return null;
+	return { month, day, precision: 'day' };
 }
 
 /** Parse one bullet line (passed with the leading 「* 」 already removed) */
@@ -198,7 +216,8 @@ export function parseBulletLine(
 		.replace(/（\s*）|\(\s*\)/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
-	if (clean === '') return null;
+	// A bare date or a lone 「。」 is what is left of a line without event text, not an event
+	if (!/[\p{L}\p{N}]/u.test(clean) || parseDateOnly(clean, 1) !== null) return null;
 	if (month !== null && (month < 1 || month > 12)) return null;
 	if (day !== null && (day < 1 || day > 31)) return null;
 
@@ -244,7 +263,7 @@ export function parseYearPage(wikitext: string, year: number): RawEvent[] {
 		}
 		const bullet = line.match(/^\*(?!\*)\s*(.*)$/);
 		if (!bullet) continue;
-		const dateOnly = parseDateOnly(stripMarkup(bullet[1]).trim());
+		const dateOnly = parseDateOnly(stripMarkup(bullet[1]).trim(), sectionMonth);
 		if (dateOnly) {
 			pendingDate = dateOnly;
 			continue;
