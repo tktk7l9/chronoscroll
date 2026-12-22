@@ -14,6 +14,7 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "data:build": "tsx pipeline/run/build.ts",
+    "data:content": "tsx pipeline/run/build.ts --content-only",
     "ogp": "node scripts/gen-ogp.mjs",
     "r2:sync": "node --env-file=.env.r2 scripts/r2-sync.mjs",
     "deploy:check": "echo assets: $(find build -type f | wc -l) / pages: $(ls build-e | wc -l)"

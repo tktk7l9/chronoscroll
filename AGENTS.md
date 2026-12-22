@@ -15,7 +15,12 @@ It shows domestic and international news from 1829 to the present, with an impor
 - **First paint uses `overview-lite.json`** (card-only fields of overview.json, about 1/4 the size; it is the
   LCP critical path). `overview.json` is fetched right after it and swaps the previews for full events;
   `byId`/`loadById` never return a preview (the detail dialog needs the body). Both are written by the pipeline
-  (`overviewLite` in `pipeline/lib/emit.ts`), so keep them in sync if you edit one by hand.
+  (`overviewLite` in `pipeline/lib/emit.ts`) with `OVERVIEW_MIN_IMPORTANCE`; never write them by hand or with a script of
+  your own (one did in 2026-11, with the wrong threshold: the first-paint file was 1.8x too large until 2026-12).
+- **After editing `content/`, run `npm run data:content`** (`build.ts --content-only`). It starts from the committed
+  chunks instead of the year pages, so it needs neither the network nor `pipeline/.cache`, and writes the same bytes as a
+  full build for the same events; CI runs it and fails when `static/data` changes. The committed events already carry the
+  curated layer, so taking back an override or a `suppress` needs the full `npm run data:build`.
 - **One JS bundle and one stylesheet** (`output.bundleStrategy: 'single'` in vite.config.ts). Lighthouse 13.5's
   simulation multiplexes only HTTP/2; it models production's HTTP/3 as six connections per origin, so the old split
   build (14 modules + 5 stylesheets on the timeline page) queued and cost the mobile score most of its FCP/LCP.

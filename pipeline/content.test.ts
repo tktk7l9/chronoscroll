@@ -5,7 +5,8 @@
  *   override must stay in the year of the id (hard fail: this is our own text, see pipeline/lib/residue.ts and
  *   crossYearDateOverrides).
  * - static/data/chunks: the committed data must carry the curated title/summary/date (catches a forgotten
- *   regeneration), and a suppressed event must be gone from every output.
+ *   regeneration), a suppressed event must be gone from every output, and the overview files must hold exactly the
+ *   events of the overview threshold (CI also rebuilds static/data from content/ and fails on any difference).
  * - README.md: the data-scale numbers it quotes must match the committed data (fix with
  *   `npx tsx pipeline/run/readme-stats.ts --write`; data-refresh.yml runs it before the tests). Residue in the generated text is only
  *   reported, so a new case on Wikipedia never blocks the monthly data refresh (data-refresh.yml runs the tests
@@ -15,9 +16,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { OVERVIEW_MIN_IMPORTANCE } from '../src/lib/lod.ts';
 import type { CollectionsIndex, NewsEvent } from '../src/lib/types.ts';
 import { collectionCuratedEntries, parseCollectionYaml } from './lib/collections.ts';
 import { crossYearDateOverrides, parseCuratedYaml, suppressedIds, type CuratedEntry } from './lib/curate.ts';
+import { overviewLite, overviewSlice } from './lib/emit.ts';
 import { computeReadmeStats, syncReadme } from './lib/readme-stats.ts';
 import { findResidue, formatResidueReport, residueOverCeiling, residueSummary } from './lib/residue.ts';
 
@@ -147,6 +150,13 @@ describe('generated data (static/data/chunks)', () => {
 			check(f, readJson<{ events: NewsEvent[] }>(`static/data/collections/${f}`).events.map((e) => e.id));
 		}
 		expect(found).toEqual([]);
+	});
+
+	it('gives the first paint exactly the events at or above the overview threshold', () => {
+		const expected = overviewSlice([...events.values()], OVERVIEW_MIN_IMPORTANCE);
+		const overview = readJson<NewsEvent[]>('static/data/overview.json');
+		expect(overview.map((e) => e.id).sort()).toEqual(expected.map((e) => e.id).sort());
+		expect(readJson<unknown[]>('static/data/overview-lite.json')).toEqual(overviewLite(overview));
 	});
 
 	it('reports markup residue without failing (fix via content/curated/)', () => {

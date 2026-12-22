@@ -2,6 +2,7 @@
  * Orchestrator for the data build (IO layer, excluded from the coverage gate).
  *
  *   npx tsx pipeline/run/build.ts [--from 1868] [--to 2026] [--offline]
+ *   npx tsx pipeline/run/build.ts --content-only
  *
  * 1. Fetch year-page wikitext (cache: pipeline/.cache/years/)
  * 2. Parse → RawEvent[]
@@ -11,6 +12,10 @@
  * 6. Apply curated YAML + collection YAML
  * 7. Compute related events (link events that share the same source)
  * 8. Emit JSON chunks to static/data/ + stats report
+ *
+ * --content-only skips 1-5 and starts from the committed static/data/chunks, so a change to content/ (a new
+ * collection, a correction) reaches the data without the network or the year-page cache. The committed events already
+ * carry the curated layer, so this only adds to it: taking back an override (or a `suppress`) needs a full build.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -85,6 +90,7 @@ interface Args {
 	from: number;
 	to: number;
 	offline: boolean;
+	contentOnly: boolean;
 }
 
 function parseArgs(): Args {
@@ -98,6 +104,7 @@ function parseArgs(): Args {
 		from: get('from', 1868),
 		to: get('to', new Date().getFullYear()),
 		offline: argv.includes('--offline'),
+		contentOnly: argv.includes('--content-only'),
 	};
 }
 
@@ -292,24 +299,52 @@ function loadCollections(): CollectionSource[] {
 		.map((f) => parseCollectionYaml(readFileSync(join(COLLECTIONS_DIR, f), 'utf8')));
 }
 
-/** The events of the data this build replaces, within the years being built */
-function loadPreviousEvents(args: Args): NewsEvent[] {
+/** Every event of the committed data */
+function loadCommittedEvents(): NewsEvent[] {
 	const dir = join(OUT, 'chunks');
 	if (!existsSync(dir)) return [];
-	return readdirSync(dir)
-		.flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as NewsEvent[])
-		.filter((e) => {
-			const year = Number(e.id.slice(0, 4));
-			return year >= args.from && year <= args.to;
-		});
+	return readdirSync(dir).flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as NewsEvent[]);
+}
+
+/** The events of the data this build replaces, within the years being built */
+function loadPreviousEvents(args: Args): NewsEvent[] {
+	return loadCommittedEvents().filter((e) => {
+		const year = Number(e.id.slice(0, 4));
+		return year >= args.from && year <= args.to;
+	});
+}
+
+/** What steps 1-5 hand to the curated layer */
+interface Generated {
+	events: NewsEvent[];
+	/** Ids whose 仮リンク label was dropped by the parser */
+	lostLabelIds: string[];
+	/** The new contents of id-aliases.json; undefined leaves the file alone */
+	aliases?: IdAliases;
+	generatedAt: string;
+}
+
+/** Ids of year-page lines are date + hash; written-up entries have a readable suffix instead */
+const GENERATED_ID = /^\d{4}-\d{2}-\d{2}-[0-9a-f]{8}$/;
+
+/**
+ * --content-only: the committed events without what later steps add again (related links and written-up entries, so
+ * that an entry deleted from content/ goes away)
+ */
+function fromCommittedData(): Generated {
+	const { generatedAt } = JSON.parse(readFileSync(join(OUT, 'index.json'), 'utf8')) as { generatedAt: string };
+	const events = loadCommittedEvents()
+		.filter((e) => GENERATED_ID.test(e.id))
+		.map(({ related: _related, ...e }) => e);
+	return { events, lostLabelIds: [], generatedAt };
 }
 
 function percent(n: number, total: number): string {
 	return `${((n / total) * 100).toFixed(1)}%`;
 }
 
-const main = Effect.gen(function* () {
-	const args = parseArgs();
+/** Steps 1-5: the events as the year pages give them */
+const generate = Effect.fn('generate')(function* (args: Args, curatedEntries: readonly CuratedEntry[]) {
 	const today = new Date().toISOString().slice(0, 10);
 
 	// 1-2. Fetch + parse (two series: "YYYY年" + "YYYY年の日本")
@@ -337,9 +372,6 @@ const main = Effect.gen(function* () {
 	for (const r of rawEvents) {
 		for (const t of new Set(r.links.map((l) => l.target))) df.set(t, (df.get(t) ?? 0) + 1);
 	}
-	// Hand-written entries are loaded here because id continuity must know about them
-	const collectionSources = loadCollections();
-	const curatedEntries = [...loadCurated(), ...collectionCuratedEntries(collectionSources)];
 	const suppressed = suppressedIds(curatedEntries);
 
 	// Ids of edited year-page lines stay what they were (see id-continuity.ts). A complete entry writes up its own event,
@@ -447,11 +479,29 @@ const main = Effect.gen(function* () {
 		events = [...events, ...carried];
 	}
 
+	return {
+		events,
+		lostLabelIds: deduped.filter((s) => s.raw.lostLabel).map((s) => s.id),
+		aliases: continuity.aliases,
+		generatedAt: new Date().toISOString(),
+	} satisfies Generated;
+});
+
+const main = Effect.gen(function* () {
+	const args = parseArgs();
+	// Hand-written entries are loaded first because id continuity must know about them
+	const collectionSources = loadCollections();
+	const curatedEntries = [...loadCurated(), ...collectionCuratedEntries(collectionSources)];
+	const generated: Generated = args.contentOnly ? fromCommittedData() : yield* generate(args, curatedEntries);
+
 	// 6. Apply curated
-	const curateResult = applyCurated(events, curatedEntries);
-	events = sortEvents(curateResult.events);
-	if (curateResult.unmatched.length > 0) {
-		console.warn(`⚠️ curated ids with no match: ${curateResult.unmatched.join(', ')}`);
+	const curateResult = applyCurated(generated.events, curatedEntries);
+	let events = sortEvents(curateResult.events);
+	// The committed data no longer holds the suppressed events, so with --content-only they never match
+	const suppressed = suppressedIds(curatedEntries);
+	const unmatched = curateResult.unmatched.filter((id) => !(args.contentOnly && suppressed.has(id)));
+	if (unmatched.length > 0) {
+		console.warn(`⚠️ curated ids with no match: ${unmatched.join(', ')}`);
 	}
 	const crossYear = crossYearDateOverrides(curatedEntries);
 	if (crossYear.length > 0) {
@@ -500,13 +550,18 @@ const main = Effect.gen(function* () {
 	const collectionDetails = collectionSources.map((s) => buildCollectionDetail(s, finalById));
 
 	// 8. Output
-	writeFileSync(ALIASES_PATH, `${JSON.stringify(Object.fromEntries(Object.entries(continuity.aliases).sort()), null, 1)}\n`);
+	if (generated.aliases) {
+		writeFileSync(
+			ALIASES_PATH,
+			`${JSON.stringify(Object.fromEntries(Object.entries(generated.aliases).sort()), null, 1)}\n`,
+		);
+	}
 	rmSync(join(OUT, 'decades'), { recursive: true, force: true });
 	rmSync(join(OUT, 'chunks'), { recursive: true, force: true });
 	rmSync(join(OUT, 'collections'), { recursive: true, force: true });
 	mkdirSync(join(OUT, 'chunks'), { recursive: true });
 	mkdirSync(join(OUT, 'collections'), { recursive: true });
-	const meta = buildIndexMeta(events, new Date().toISOString());
+	const meta = buildIndexMeta(events, generated.generatedAt);
 	writeFileSync(join(OUT, 'index.json'), JSON.stringify(meta));
 	const overview = overviewSlice(events, OVERVIEW_MIN_IMPORTANCE);
 	writeFileSync(join(OUT, 'overview.json'), JSON.stringify(overview));
@@ -564,7 +619,7 @@ const main = Effect.gen(function* () {
 	const residue = residueSummary(events);
 	if (residue.flagged > 0) console.warn(`\n${formatResidueReport(residue, events.length)}`);
 	const curatedSummaryIds = new Set(curatedEntries.filter((e) => e.summary !== undefined).map((e) => e.id));
-	const lostLabel = deduped.filter((s) => s.raw.lostLabel && !curatedSummaryIds.has(s.id)).map((s) => s.id);
+	const lostLabel = generated.lostLabelIds.filter((id) => !curatedSummaryIds.has(id));
 	if (lostLabel.length > 0) {
 		console.warn(
 			`⚠️ 仮リンク label dropped (first argument shown) and no curated summary yet: ${lostLabel.length}: ${lostLabel.join(', ')}`,

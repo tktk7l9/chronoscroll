@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run coverage
+      # static/data must be what content/ and the pipeline give (a forgotten or hand-made regeneration fails here)
+      - run: npm run data:content && git diff --exit-code --stat -- static/data
       - run: npm run build
       # Real-browser smoke test (serve with production-equivalent CSP headers and verify.
       # This also catches CSP hash drift after a SvelteKit update)
