@@ -5,8 +5,21 @@
 
 	function initialMode(): Mode {
 		if (!browser) return 'auto';
-		const saved = localStorage.getItem('theme');
-		return saved === 'light' || saved === 'dark' ? saved : 'auto';
+		try {
+			const saved = localStorage.getItem('theme');
+			return saved === 'light' || saved === 'dark' ? saved : 'auto';
+		} catch {
+			return 'auto'; // site data is blocked: throwing here would leave the whole page dead
+		}
+	}
+
+	function remember(m: Mode): void {
+		try {
+			if (m === 'auto') localStorage.removeItem('theme');
+			else localStorage.setItem('theme', m);
+		} catch {
+			// The choice still applies to this page
+		}
 	}
 
 	let mode = $state<Mode>(initialMode());
@@ -15,11 +28,10 @@
 		if (!browser) return;
 		if (mode === 'auto') {
 			delete document.documentElement.dataset.theme;
-			localStorage.removeItem('theme');
 		} else {
 			document.documentElement.dataset.theme = mode;
-			localStorage.setItem('theme', mode);
 		}
+		remember(mode);
 	});
 
 	const next: Record<Mode, Mode> = { auto: 'dark', dark: 'light', light: 'auto' };

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/svelte';
+import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SearchHit } from '../search.ts';
@@ -124,6 +124,29 @@ describe('SearchBox', () => {
 		await user.keyboard('{ArrowDown}{Enter}');
 		expect(onjump).toHaveBeenCalledWith(hit(2));
 		expect(screen.queryByRole('listbox')).toBeNull();
+	});
+
+	it('leaves Enter to the IME while it converts', async () => {
+		const { user, input, onjump } = setup();
+		await user.type(input, 'とうきょう');
+		await answer({ status: 'ready', hits: [hit(1)] });
+		await screen.findByRole('option', { name: /できごと1/ });
+		await fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+		await fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 }); // Safari
+		expect(onjump).not.toHaveBeenCalled();
+		await user.keyboard('{Enter}');
+		expect(onjump).toHaveBeenCalledWith(hit(1));
+	});
+
+	it('shows results again when the reader types on after a jump', async () => {
+		const { user, input } = setup();
+		await user.type(input, '1');
+		await answer({ status: 'ready', hits: [hit(1)] });
+		await screen.findByRole('option', { name: /できごと1/ });
+		await user.keyboard('{Enter}');
+		await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'));
+		await user.type(input, '2');
+		expect(input).toHaveAttribute('aria-expanded', 'true');
 	});
 
 	it('selects a hit with the mouse', async () => {

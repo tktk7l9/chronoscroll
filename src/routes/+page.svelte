@@ -32,6 +32,9 @@
 	let selectedId = $state<string | null>(initial.selectedId);
 	let view = $state({ center: initial.centerDate, pxPerDay: initial.pxPerDay });
 	let highlightId = $state<string | null>(null);
+	// The last search hit or the shared event. Without it the card disappeared with the highlight,
+	// because most events are thinned out at the zoom a jump lands on
+	let pinnedId = $state<string | null>(initial.selectedId);
 	let timeline = $state<ReturnType<typeof Timeline>>();
 	let routerReady = $state(false);
 	let collectionSlug = $state<string | null>(initial.collection);
@@ -126,6 +129,7 @@
 		await timelineData.loadById(hit.id, hit.date);
 		timeline?.jumpTo(hit.date);
 		highlightId = hit.id;
+		pinnedId = hit.id;
 		clearTimeout(highlightTimer);
 		highlightTimer = setTimeout(() => (highlightId = null), 4000);
 	}
@@ -226,6 +230,7 @@
 			initialCenter={initial.centerDate}
 			initialPxPerDay={initial.pxPerDay}
 			{highlightId}
+			{pinnedId}
 			locked={selected !== null}
 			{onselect}
 			onviewchange={(center, pxPerDay) => {

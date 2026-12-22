@@ -42,6 +42,9 @@
 		} else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
 			e.preventDefault();
 			onzoomto(pxPerDay / 1.5);
+		} else if (e.key === 'Home' || e.key === 'End') {
+			e.preventDefault();
+			onzoomto(e.key === 'Home' ? MIN_PX_PER_DAY : MAX_PX_PER_DAY);
 		}
 	}
 </script>

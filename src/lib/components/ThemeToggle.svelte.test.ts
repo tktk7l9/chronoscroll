@@ -1,9 +1,20 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import ThemeToggle from './ThemeToggle.svelte';
 
+afterEach(() => vi.restoreAllMocks());
+
 describe('ThemeToggle', () => {
+	it('works for the visit when the browser blocks site data', async () => {
+		vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+			throw new DOMException('denied', 'SecurityError');
+		});
+		render(ThemeToggle);
+		await userEvent.setup().click(screen.getByRole('button', { name: 'テーマ切替（現在: 自動）' }));
+		expect(document.documentElement.dataset.theme).toBe('dark');
+	});
+
 	it('cycles auto → dark → light → auto, applying and remembering the choice', async () => {
 		const user = userEvent.setup();
 		render(ThemeToggle);
