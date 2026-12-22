@@ -291,9 +291,6 @@
 - id: 1981-08-26-1f97cc7b
   title: "宇野ヘディング事件"
 
-- id: 1981-08-26-58a79ba0
-  suppress: "The same event as 1981-08-26-1f97cc7b."
-
 - id: 1982-02-08-ec9f970a
   suppress: "The same event as 1982-02-08-94a46ef6."
 
@@ -851,9 +848,6 @@
   title: "第49回衆議院議員総選挙"
   summary: "岸田内閣が発足して27日後に、第49回衆議院議員総選挙が行われた。自由民主党が261議席を得て単独で絶対安定多数を確保し、立憲民主党は96議席に減らした。"
 
-- id: 2021-10-31-9a384273
-  suppress: "The same event as 2021-10-31-5250350c."
-
 - id: 2021-11-01-7b662709
   suppress: "The same event as 2021-11-01-c36dc62b."
 
@@ -958,6 +952,15 @@
 
 - id: 2026-09-19-865fe427
   suppress: "The same event as 2026-09-19-ef678c48."
+
+- id: 1944-12-07-2b02c49f
+  suppress: "The same event as 1944-12-07-2fda8408."
+
+- id: 2001-01-31-f8bd5d09
+  suppress: "The same event as 2001-01-31-c33380f3."
+
+- id: 2021-10-31-62908998
+  suppress: "The same event as 2021-10-31-5250350c (the election) and 2021-10-31-fb9042f1 (the Keio Line attack)."
 
 # Better titles or texts for copies that stay
 - id: 1975-04-05-2d023a3d

@@ -39,6 +39,7 @@ describe('findResidue', () => {
 		['leading_season', '夏頃 - 1勝もあげられずに負け続ける競走馬が注目される。'],
 		['leading_season', '夏季 - 結膜炎が世界的に大流行する。'],
 		['leading_season', '年末：株価が急落。'],
+		['leading_season', '月内 - 推計が発表される。'],
 		['see_also', '明治改暦も参照'],
 		['see_also', '詳しくはニホンオオカミを参照。'],
 		['edge_separator', '- 日韓首脳会談。歴史認識合意せず。'],
