@@ -3042,3 +3042,18 @@
 - id: 2020-01-31-2c3f7ccd   # flag templates dropped from 「…をもって{{UK}}ならびに…がEUから離脱」; イギリスの欧州連合離脱: 「2020年1月31日午後11時（GMT…2020年2月1日午前0時）」
   title: "イギリスが欧州連合（EU）から離脱した。2016年6月23日の国民投票の結果に基づくもので、グリニッジ…"
   summary: "イギリスが欧州連合（EU）から離脱した。2016年6月23日の国民投票の結果に基づくもので、グリニッジ標準時の23時（中央ヨーロッパ時間の2月1日0時）に発効した。"
+
+# --- Modern Taiwan collection (2026-12-23) ---
+- id: 1908-10-24-8c30d198   # 縦貫線 (台湾鉄路管理局): the whole line opened in April 1908; 24 October was the ceremony (全通式) in Taichung Park
+  title: "日本統治下の台湾で、基隆・高雄間の縦貫線の全通式が台中公園で開かれた"
+  summary: "日本統治下の台湾で、基隆・高雄間の縦貫線の全通式が台中公園で開かれた。全線は4月に開通していた。"
+
+- id: 1930-10-26-b510b53c   # 霧社事件 (ja) and Taiwan under Japanese rule (en): 27 October 1930; the Seediq rose (the line said 26 October and 「現地人が反日暴動」)
+  date: "1930-10-27"
+  precision: day
+  title: "霧社事件。台湾の霧社で先住民族のセデック族が蜂起し、多くの日本人が殺害された"
+  summary: "霧社事件。台湾の霧社で先住民族のセデック族が蜂起し、多くの日本人が殺害された。日本は軍隊を出動させて鎮圧した。"
+
+- id: 1945-10-25-e35244db   # 台湾光復: the surrender ceremony at 台北公会堂; the administration was handed over (en), which the line called a transfer of sovereignty
+  title: "台北公会堂で日本の降伏を受け入れる式典が開かれ、台湾の統治が中華民国に引き渡された（台湾光復）"
+  summary: "台北公会堂で日本の降伏を受け入れる式典が開かれ、台湾の統治が中華民国に引き渡された（台湾光復）。"

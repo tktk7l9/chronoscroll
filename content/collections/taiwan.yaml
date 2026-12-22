@@ -1,0 +1,122 @@
+# Modern Taiwan (collection)
+# The Ryukyuan castaways and the 1874 expedition; the Republic of Formosa and the Government-General; the trunk line,
+# Taihoku Imperial University, the Chianan canal, Wushe and the 1935 exposition; the 1945 handover, 228, martial law and
+# the government's move; the 1952 treaty with Japan, the loss of the UN seat and of relations with Japan and the United
+# States; Chiang Kai-shek's death, the Taiwan Relations Act, the Kaohsiung incident and Far Eastern flight 103; the end
+# of martial law, Lee Teng-hui, Teresa Teng, the third strait crisis, the first direct election and the 921 earthquake;
+# Chen Shui-bian, Taipei 101, the high-speed rail and Morakot; the Sunflower movement, Xi-Ma, Tsai Ing-wen, same-sex
+# marriage, Pelosi, Lai Ching-te and TSMC in Kumamoto. Dates checked against the ja (and en) topic articles 2026-12-23.
+# Newly written (not on the year pages): 1895-05-23, 1975-04-05, 1979-12-10, 2004-12-31, 2007-01-05, 2019-05-24.
+# Corrected in fixes.yaml: Wushe (27 October, not 26), the trunk line (opened in April; 24 October was the ceremony) and
+# the wording of the 1945 handover.
+# Overlaps: the castaways are in okinawa, the 1874 expedition in meiji-restoration, 228, the UN seat and the 1996
+# election in china.
+# Left out on purpose: Taiwan Sugar's first raw sugar "Aug 1902" / the article says operation from January 1902; the
+# Sun Moon Lake power station 3 Jun 1934 / only the month is given; the 7 Aug 1959 flood, the prince regent's visit of
+# 1923, the 2024 Hualien earthquake and the last reactor's shutdown in 2025 / no topic article could be read.
+slug: taiwan
+title: 台湾の近現代
+lead: 宮古島の島民が台湾で殺害された事件と台湾出兵から、台湾民主国の独立宣言、台湾総督府の開庁、縦貫線、嘉南大圳、霧社事件、中華民国への引き渡し、二・二八事件、38年続いた戒厳令、国連の議席の喪失と日本・アメリカとの断交、美麗島事件、戒厳令の解除、初の総統直接選挙、921大地震、政権交代、台北101と高速鉄道の開業、ひまわり学生運動、同性婚の法制化、TSMCの熊本進出まで。台湾の150年余りをたどる。
+description: 日本統治の始まりと霧社事件から、二・二八事件、戒厳令、日本やアメリカとの断交、民主化と総統直接選挙、921大地震、高速鉄道の開業、同性婚の法制化まで、台湾の近現代を年代順にたどる特集。
+icon: art-shinkansen
+entries:
+  # --- Before and under Japanese rule (1871-1945) ---
+  - id: 1871-12-01-03541f8f # Ryukyuan castaways killed
+  - id: 1874-05-06-a2f1e1ca # Japan's expedition
+  - id: 1895-05-23-republic-of-formosa
+    date: "1895-05-23"
+    precision: day
+    title: 台湾民主国の独立が宣言される
+    summary: 下関条約による日本への割譲に反対して、台湾民主国の独立が宣言された。日本軍は10月21日に台南へ入った。
+    category: politics
+    region: world
+    importance: 45
+    sources:
+      - { label: "Wikipedia: 台湾民主国", url: "https://ja.wikipedia.org/wiki/台湾民主国" }
+  - id: 1895-06-17-38b2d888 # Government-General opens
+  - id: 1908-10-24-8c30d198 # Trunk line
+  - id: 1928-03-16-d093d5c2 # Taihoku Imperial University
+  - id: 1930-04-10-d1062fe2 # Chianan canal
+  - id: 1930-10-26-b510b53c # Wushe
+  - id: 1935-10-10-3e43e204 # Taiwan Exposition
+  - id: 1945-10-25-e35244db # Handover to the Republic of China
+
+  # --- Martial law and diplomatic isolation (1947-1981) ---
+  - id: 1947-02-28-93618b72 # 228
+  - id: 1949-05-20-00096566 # Martial law
+  - id: 1949-12-08-468afc53 # The government moves to Taiwan
+  - id: 1952-04-28-0c2ccce1 # Treaty of Taipei
+  - id: 1971-10-25-a6cf549e # UN seat
+  - id: 1972-09-29-66a10a1b # Relations with Japan end
+  - id: 1975-04-05-chiang-kai-shek-dies
+    date: "1975-04-05"
+    precision: day
+    title: 蔣介石総統が死去する
+    summary: 国共内戦に敗れて台湾へ移った中華民国政府を率いてきた蔣介石総統が、87歳で死去した。
+    category: politics
+    region: world
+    importance: 55
+    sources:
+      - { label: "Wikipedia: 蔣介石", url: "https://ja.wikipedia.org/wiki/蔣介石" }
+  - id: 1979-01-01-8d0d6f32 # Relations with the United States end
+  - id: 1979-04-10-aa7e94de # Taiwan Relations Act
+  - id: 1979-12-10-kaohsiung-incident
+    date: "1979-12-10"
+    precision: day
+    title: 高雄で美麗島事件が起こる
+    summary: 世界人権デーに雑誌『美麗島』の関係者が高雄で開いた集会が警官隊と衝突し、国民党の一党支配に反対する運動の指導者らが逮捕された。軍事法廷での公開裁判は、台湾の民主化の転換点とされる。
+    category: politics
+    region: world
+    importance: 50
+    sources:
+      - { label: "Wikipedia: 美麗島事件", url: "https://ja.wikipedia.org/wiki/美麗島事件" }
+  - id: 1981-08-22-cd41225b # Far Eastern Air Transport 103
+
+  # --- Democracy (1987-2000) ---
+  - id: 1987-07-15-399109eb # Martial law lifted
+  - id: 1988-01-13-f90a19da # Chiang Ching-kuo dies, Lee Teng-hui succeeds
+  - id: 1995-05-08-bb618748 # Teresa Teng dies
+  - id: 1995-07-21-4dcee31e # Third strait crisis
+  - id: 1996-03-23-9b38f5e7 # First direct presidential election
+  - id: 1999-09-21-c48430c8 # 921 earthquake
+  - id: 2000-03-18-51ab3fd4 # Chen Shui-bian elected
+
+  # --- The 21st century (2004-2024) ---
+  - id: 2004-12-31-taipei-101
+    date: "2004-12-31"
+    precision: day
+    title: 台北101が開業する
+    summary: 地上101階、高さ500メートルを超える超高層ビル「台北101」が台北市に開業した。ドバイのブルジュ・ハリファに抜かれるまで、世界一高いビルだった。
+    category: culture
+    region: world
+    importance: 50
+    sources:
+      - { label: "Wikipedia: 台北101", url: "https://ja.wikipedia.org/wiki/台北101" }
+  - id: 2007-01-05-taiwan-high-speed-rail
+    date: "2007-01-05"
+    precision: day
+    title: 台湾高速鉄道が開業する
+    summary: 日本の新幹線の技術をもとにした台湾高速鉄道が、板橋 - 左営間で開業した。3月2日には台北駅のホームも開業し、台北と左営が結ばれた。
+    category: society
+    region: world
+    importance: 50
+    sources:
+      - { label: "Wikipedia: 台湾高速鉄道", url: "https://ja.wikipedia.org/wiki/台湾高速鉄道" }
+  - id: 2009-08-07-44b76c48 # Typhoon Morakot
+  - id: 2014-03-18-823a1fbf # Sunflower movement
+  - id: 2015-11-07-5add9c09 # Xi-Ma meeting
+  - id: 2016-01-16-919742e4 # Tsai Ing-wen elected
+  - id: 2019-05-24-taiwan-same-sex-marriage
+    date: "2019-05-24"
+    precision: day
+    title: 台湾で同性婚を認める法律が施行される
+    summary: 同性どうしの結婚を認める法律が施行され、台湾はアジアで初めて同性婚を法制化した。この日だけで526組が結婚を届け出た。
+    category: society
+    region: world
+    importance: 55
+    sources:
+      - { label: "Wikipedia: Same-sex marriage in Taiwan（英語）", url: "https://en.wikipedia.org/wiki/Same-sex_marriage_in_Taiwan" }
+  - id: 2020-01-11-7ed5b6ce # Tsai re-elected
+  - id: 2022-08-02-e636a2bf # Pelosi visits
+  - id: 2024-01-13-8ec8b224 # Lai Ching-te elected
+  - id: 2024-02-24-33dfe2bf # TSMC opens in Kumamoto
