@@ -75,6 +75,9 @@
 	}
 
 	function onKeydown(e: KeyboardEvent): void {
+		// Enter, arrows and Escape belong to the IME while it converts: confirming 「東京」 must not
+		// jump to the first hit. Safari ends the composition before that keydown and only marks it 229
+		if (e.isComposing || e.keyCode === 229) return;
 		if (e.key === 'ArrowDown') {
 			e.preventDefault();
 			activeIndex = Math.min(hits.length - 1, activeIndex + 1);
@@ -122,6 +125,7 @@
 			open = true;
 			warm();
 		}}
+		oninput={() => (open = true)}
 		onpointerenter={warm}
 		onblur={() => setTimeout(() => (open = false), 150)}
 		onkeydown={onKeydown}

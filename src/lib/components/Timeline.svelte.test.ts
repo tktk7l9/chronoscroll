@@ -158,6 +158,39 @@ describe('Timeline', () => {
 		input.remove();
 	});
 
+	it('leaves keys with a modifier to the browser and arrows on the slider to the slider', async () => {
+		await setup();
+		const before = sliderValue();
+		for (const init of [
+			{ key: '+', ctrlKey: true },
+			{ key: '-', metaKey: true },
+			{ key: 'ArrowDown', altKey: true },
+		]) {
+			// fireEvent returns false when the page swallowed the key
+			expect(await fireEvent.keyDown(document.body, init)).toBe(true);
+		}
+		expect(sliderValue()).toBe(before);
+
+		const scrollTo = vi.spyOn(window, 'scrollTo');
+		const slider = screen.getByRole('slider');
+		slider.focus();
+		await fireEvent.keyDown(slider, { key: 'ArrowUp' });
+		await waitFor(() => expect(sliderValue()).toBeGreaterThan(before));
+		await new Promise((r) => requestAnimationFrame(r));
+		expect(slider).toHaveFocus();
+		scrollTo.mockRestore();
+	});
+
+	it('keeps the pinned event on the timeline after the highlight, unless a filter excludes it', async () => {
+		const events = [...recent, lowImportance];
+		const { rerender } = await setup({ highlightId: 'e-1996-low', pinnedId: 'e-1996-low' }, events);
+		expect(screen.getByRole('button', { name: /小さなできごと/ })).toBeInTheDocument();
+		await rerender({ highlightId: null });
+		expect(screen.getByRole('button', { name: /小さなできごと/ })).toBeInTheDocument();
+		await rerender({ filter: { ...EMPTY_FILTER, categories: new Set(['disaster']) } });
+		expect(screen.queryByRole('button', { name: /小さなできごと/ })).toBeNull();
+	});
+
 	it('moves focus between events with the arrow keys', async () => {
 		const { user } = await setup();
 		const focusedId = () => document.activeElement?.closest('.card')?.getAttribute('data-id');

@@ -58,8 +58,16 @@ describe('ZoomControls', () => {
 		expect(onzoomto).toHaveBeenLastCalledWith(2);
 		await user.keyboard('{ArrowLeft}');
 		expect(onzoomto).toHaveBeenCalledTimes(4);
-		await user.keyboard('{Home}');
+		await user.keyboard('a');
 		expect(onzoomto).toHaveBeenCalledTimes(4);
+	});
+
+	it('goes to either end with Home and End', async () => {
+		const onzoomto = vi.fn();
+		render(ZoomControls, { pxPerDay: 1, onzoomto });
+		screen.getByRole('slider').focus();
+		await userEvent.setup().keyboard('{Home}{End}');
+		expect(onzoomto.mock.calls).toEqual([[MIN_PX_PER_DAY], [MAX_PX_PER_DAY]]);
 	});
 
 	it('jumps to a level when its label is clicked and highlights the current one', async () => {

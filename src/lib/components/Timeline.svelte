@@ -37,6 +37,7 @@
 		initialCenter = null,
 		initialPxPerDay = null,
 		highlightId = null,
+		pinnedId = null,
 		locked = false,
 		onselect,
 		onviewchange,
@@ -46,6 +47,8 @@
 		initialCenter?: string | null;
 		initialPxPerDay?: number | null;
 		highlightId?: string | null;
+		/** The event the reader came for: shown even when this zoom would leave it out */
+		pinnedId?: string | null;
 		/** The detail modal is open. Timeline zoom is not applied, but the browser's page zoom is still blocked */
 		locked?: boolean;
 		onselect: (ev: NewsEvent) => void;
@@ -98,6 +101,13 @@
 	// From overview to decade zoom, the threshold is above the overview.json threshold, so loading chunks adds nothing.
 	// Stop fetching chunks until they are actually needed to avoid wasting bandwidth at startup
 	const chunksNeeded = $derived(needsChunkData(pxPerDay, adjustedEventsPerDay));
+	// While highlighted the event also ignores the filter (a search jump must land on something);
+	// afterwards it only stays exempt from LOD thinning, or it would vanish with the highlight
+	const pin = $derived.by(() => {
+		if (highlightId !== null) return highlightId;
+		const ev = pinnedId !== null ? data.byId(pinnedId) : undefined;
+		return ev && matchesFilter(ev, filter) ? ev.id : undefined;
+	});
 	const visible = $derived(
 		ready
 			? queryVisible(
@@ -106,13 +116,13 @@
 					range.toDay - bufferDays,
 					threshold,
 					filter,
-					highlightId ?? undefined,
+					pin,
 				)
 			: [],
 	);
 	// In dense stretches, thin further by pixel density so cards are not pushed away
 	const capped = $derived(
-		capDensity(visible, pxPerDay, CARD_H_NORMAL * 0.95, columns, highlightId ?? undefined),
+		capDensity(visible, pxPerDay, CARD_H_NORMAL * 0.95, columns, pin),
 	);
 	const placed = $derived.by(() => {
 		const items = capped.map((p) => ({
@@ -380,6 +390,9 @@
 			const target = e.target as HTMLElement | null;
 			if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
 			if (isLocked) return;
+			// Someone else's key: the zoom slider steps with the arrows itself, and with a modifier
+			// it is the browser's (⌘/Ctrl + and - enlarge the text, ⌘↑↓ and Alt+arrows navigate)
+			if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
 			if (e.key === '+' || e.key === '=') {
 				e.preventDefault();
 				zoomStep(2);
