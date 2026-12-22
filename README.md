@@ -33,7 +33,7 @@
 - **ハイブリッドキュレーション** — 自動生成27,000件+ `content/curated/` の手動キュレーション1,004件（要約リライト・SVG割当・関連リンク手動指定・非イベント行の除外）+ `content/collections/` の特集67本2024件（うち68件は年ページに載らないテーマ史を出典つきで新規執筆）
 - **関連イベント算出** — 同じWikipedia記事を出典に持つイベント同士を自動で結びつけ（`pipeline/lib/related.ts`）。地名的な記事は除外し誤結合を防止
 - **仮想化タイムライン** — ネイティブスクロール+高さスペーサー、可視ウィンドウのみDOM描画、ピクセル密度ベースのLOD間引き
-- **MiniSearch**（文字bigram日本語トークナイザ）による全文検索
+- **自作の全文検索索引**（`src/lib/search-index.ts`、文字bigram + BM25+）— 27,000件超の索引をブラウザ内で作成。速度の記録は [docs/search-performance.md](docs/search-performance.md)
 - **Vitest** — 純ロジック層（`src/lib` + `pipeline/lib`）100% カバレッジゲート＋UI層（Testing Library・jsdom）のゲート / GitHub Actions CI
 - **厳格CSP**（Observatory A+ 相当設定・画像のみ upload.wikimedia.org 許可）
 
