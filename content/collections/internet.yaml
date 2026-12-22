@@ -33,13 +33,13 @@ entries:
 
   # --- The web goes mainstream (1995-2005) ---
   - id: 1995-07-16-be637751 # Amazon.com opens
-  - id: 1998-09-04-b3c1a684 # Google is founded
+  - id: 1998-09-04-ai-google # Google is founded
   - id: 1999-02-22-33b21b72 # i-mode starts
   - id: 1999-05-30-257b3abb # 2channel opens
   - id: 2001-01-15-9ae30e95 # Wikipedia starts in English
   - id: 2001-05-20-7f6128d8 # The Japanese Wikipedia starts
   - id: 2003-04-28-c90040a2 # The iTunes Music Store opens
-  - id: 2004-02-04-fcf81bb5 # Facebook is launched
+  - id: 2004-02-04-ai-facebook # Facebook is launched
   - id: 2005-02-14-ai-youtube # YouTube's domain goes live
 
   # --- Social media and cryptocurrency (2006-2016) ---

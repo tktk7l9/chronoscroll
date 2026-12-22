@@ -48,7 +48,9 @@ It shows domestic and international news from 1829 to the present, with an impor
   of a `?e=<id>` deep link from the id prefix). A cross-year fix or a parser change that alters the text needs a
   redirect mechanism first (new id = new page, old page orphaned; collections and curated entries reference the id).
 - **Markup residue** (an unclosed `<ref>{{Cite …}}` tail, 「9–13日 - 」 or 「12月19日(明治4年11月8日) - 」 date fragments, 「夏頃 - 」
-  season prefixes, 「…も参照」, a `{{仮リンク|…|label=…}}` rendered with its first argument such as 「暗殺事件される」) is detected by
+  season prefixes, 「…も参照」, a `{{仮リンク|…|label=…}}` rendered with its first argument such as 「暗殺事件される」, a bare date,
+  「[https://…]」 or 「:en:…」 links, a particle whose word went with a dropped `{{USA}}`-style template such as
+  「がOPECを離脱した」) is detected by
   `pipeline/lib/residue.ts` and reported, not failed, by `build.ts` (⚠️ lines at the end of the stats) and
   `pipeline/content.test.ts`, so a new case on Wikipedia never blocks the monthly refresh. Hand-written text in
   `content/` must be clean (hard fail). Fix cases via `fixes.yaml`. The committed data must also stay at or below
@@ -57,6 +59,10 @@ It shows domestic and international news from 1829 to the present, with an impor
   never raise it. A multi-line `<ref>`/`{{efn}}` case is best fixed with the text the parser gives for the whole
   logical line (the line plus its continuation lines), which restores words that follow `</ref>`; a range such as
   「[[2月8日]] - [[2月15日|15日]] - 本文」 keeps the start date, as the parser does.
+- **Curated files by purpose** (applied in alphabetical order, the last one wins, collections after them): `fixes.yaml` broken or wrong
+  text, `names-only.yaml` a text for important events that were only a name (「イラン革命」), `duplicates.yaml` the same event
+  listed twice in wordings too different for `dedupe.ts`, `suppress.yaml` lines that are not events. After an edit,
+  also run `npx tsx pipeline/run/readme-stats.ts --write`.
 - **An edited year-page line keeps its id** (`pipeline/lib/id-continuity.ts`). The id hashes the text and the Actions cache of
   year pages expires after 7 days, so every monthly refresh refetches all years and brings a month of Wikipedia edits at
   once. `build.ts` pairs each id that left the generated set with the most similar new line of the same day (the rules of

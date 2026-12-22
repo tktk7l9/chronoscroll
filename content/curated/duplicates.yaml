@@ -1,0 +1,977 @@
+# The same event listed twice: on 「YYYY年」 and on 「YYYY年の日本」, or in two wordings of one page, too different for the
+# near-duplicate removal of pipeline/lib/dedupe.ts (often a bare name next to a full sentence). Found on 2026-12-23 by
+# comparing the titles and summaries of each day's events, then read pair by pair. The copy that is in a collection,
+# has a hand-written text or an image stays; it takes over the better title or text, the image and the higher importance
+# of the other one, which is dropped.
+
+- id: 1911-06-15-e0c330c4
+  suppress: "The same event as 1911-06-15-f89ecca9."
+
+- id: 1911-08-08-facf7e14
+  suppress: "The same event as 1911-08-08-b04d3f7e."
+
+- id: 1927-05-11-5b333248
+  suppress: "The same event as 1927-05-04-ee5ecc81."
+
+- id: 1942-11-12-de167485
+  suppress: "The same event as 1942-11-12-008d1c87."
+
+- id: 1943-07-01-85781709
+  importance: 70.9
+  image:
+    src: https://upload.wikimedia.org/wikipedia/commons/2/24/Pacific_war_tile_picture.png
+    width: 775
+    height: 1094
+    credit: https://commons.wikimedia.org/wiki/File:Pacific_war_tile_picture.png
+
+- id: 1943-07-12-e1d44546
+  suppress: "The same event as 1943-07-01-85781709."
+
+- id: 1943-10-27-c5787bde
+  title: "トレジャリー諸島の戦い"
+
+- id: 1943-10-27-7118ecdc
+  suppress: "The same event as 1943-10-27-c5787bde."
+
+- id: 1944-01-24-785a81e2
+  title: "大本営が大陸打通作戦を命令"
+  summary: "大本営が、支那派遣軍に大陸打通作戦を命令した。"
+
+- id: 1944-01-24-de071947
+  suppress: "The same event as 1944-01-24-785a81e2."
+
+- id: 1944-01-29-b1047be4
+  title: "「中央公論」「改造」の編集者が検挙される（横浜事件）"
+  summary: "中央公論社と改造社の編集者9人が検挙される（横浜事件）。"
+
+- id: 1944-01-29-a1b5542b
+  suppress: "The same event as 1944-01-29-b1047be4."
+
+- id: 1944-02-23-ea8ede12
+  suppress: "The same event as 1944-02-23-a43ddf68."
+
+- id: 1944-03-04-5caefbbe
+  suppress: "The same event as 1944-03-04-bbd54b72."
+
+- id: 1944-03-12-b6286cbc
+  suppress: "The same event as 1944-03-12-1881d9a3."
+
+- id: 1944-03-20-c9d8a36e
+  suppress: "The same event as 1944-03-20-6410b5b4."
+
+- id: 1944-03-31-bf811e6d
+  suppress: "The same event as 1944-03-31-59d2fff0."
+
+- id: 1944-04-17-f15b578f
+  suppress: "The same event as 1944-04-17-c1ebb250."
+
+- id: 1944-05-01-ac7a58db
+  suppress: "The same event as 1944-05-01-d7ea3024."
+
+- id: 1944-07-21-51281df8
+  suppress: "The same event as 1944-07-21-91697c14."
+
+- id: 1944-10-12-fefbe101
+  suppress: "The same event as 1944-10-12-865e7eee."
+
+- id: 1944-11-11-ce58c656
+  suppress: "The same event as 1944-11-11-32e53273."
+
+- id: 1945-08-14-dbbcb26d
+  suppress: "The same event as 1945-08-14-52c41d93."
+
+- id: 1945-08-24-d2229a4f
+  suppress: "The same event as 1945-08-24-168bda28."
+
+- id: 1945-09-02-51ca0020
+  title: "戦艦ミズーリ上で日本が降伏文書に調印"
+  summary: "東京湾上の戦艦ミズーリ艦上で、重光葵・梅津美治郎らが降伏文書に調印（第二次世界大戦終結。米国にとっての対日戦勝記念日）。"
+
+- id: 1945-09-02-0826c8f5
+  suppress: "The same event as 1945-09-02-51ca0020."
+
+- id: 1947-05-03-70ebb05f
+  suppress: "The same event as 1947-05-03-e887a525."
+
+- id: 1948-04-04-abe5b206
+  suppress: "The same event as 1948-04-04-b6ff35b1."
+
+- id: 1948-06-13-741a1b94
+  title: "太宰治が死去"
+  summary: "『人間失格』『斜陽』の作家太宰治が、愛人の女性と東京の玉川上水で入水した。遺体は19日に見つかり、この日は「桜桃忌」と呼ばれる。"
+
+- id: 1948-06-13-bb3e2321
+  suppress: "The same event as 1948-06-13-741a1b94."
+
+- id: 1948-12-09-37acba7f
+  suppress: "The same event as 1948-12-09-29f070a5."
+
+- id: 1948-12-23-a5303cc7
+  title: "東京裁判: 巣鴨プリズンで死刑囚7名に絞首刑執行"
+
+- id: 1948-12-23-d22b7984
+  suppress: "The same event as 1948-12-23-a5303cc7."
+
+- id: 1949-11-03-0c3b0421
+  title: "湯川秀樹、ノーベル物理学賞を受賞。日本人初のノーベル賞受賞者"
+
+- id: 1949-11-03-ef8c7b4f
+  suppress: "The same event as 1949-11-03-0c3b0421."
+
+- id: 1951-11-12-0cb0cff1
+  suppress: "The same event as 1951-11-12-e62c1ed5."
+
+- id: 1952-01-21-9b943326
+  suppress: "The same event as 1952-01-21-a2bc8e11."
+
+- id: 1952-02-10-d114a396
+  suppress: "The same event as 1952-02-10-e4f2e9c9."
+
+- id: 1952-04-28-c1a168ff
+  suppress: "The same event as 1952-04-28-5a27a0a8."
+
+- id: 1952-07-19-12a2da52
+  title: "ヘルシンキオリンピック開催。日本代表がベルリンオリンピック以来16年ぶりに夏季オリンピック参加"
+
+- id: 1952-07-19-bb9e5afe
+  suppress: "The same event as 1952-07-19-12a2da52."
+
+- id: 1953-03-14-ba37b994
+  suppress: "The same event as 1953-03-14-ca839df0."
+
+- id: 1954-12-07-eb426a00
+  suppress: "The same event as 1954-12-07-cd64a95e."
+
+- id: 1965-02-22-9e7c621d
+  suppress: "The same event as 1965-02-22-612f244f."
+
+- id: 1965-07-15-dd7df93e
+  suppress: "The same event as 1965-07-15-e801ec8d."
+
+- id: 1965-08-03-a3ac81b0
+  title: "長野県松代町で地震、約5年間続く松代群発地震の始まり"
+
+- id: 1965-08-03-88463474
+  suppress: "The same event as 1965-08-03-a3ac81b0."
+
+- id: 1966-02-04-9f9f95e7
+  suppress: "The same event as 1966-02-04-aaa7f6df."
+
+- id: 1966-02-04-d5b50f6a
+  suppress: "The same event as 1966-02-04-c4f8fc39."
+
+- id: 1966-09-24-37be6ddf
+  suppress: "The same event as 1966-09-24-0de2dab2."
+
+- id: 1966-11-13-157654cc
+  suppress: "The same event as 1966-11-13-d990fe31."
+
+- id: 1966-11-27-e1484ca1
+  title: "福岡で第1回国際マラソン選手権（後の福岡国際マラソン）が開催"
+
+- id: 1966-11-27-c5caf865
+  suppress: "The same event as 1966-11-27-e1484ca1."
+
+- id: 1966-12-09-4f3789c3
+  title: "建国記念の日を2月11日とすることが決定"
+
+- id: 1966-12-09-45945c98
+  suppress: "The same event as 1966-12-09-4f3789c3."
+
+- id: 1966-12-27-70e42439
+  title: "第54国会召集、衆議院解散（黒い霧解散）"
+
+- id: 1966-12-27-057cfb66
+  suppress: "The same event as 1966-12-27-70e42439."
+
+- id: 1967-07-03-a1eca7ba
+  title: "FM東海（TOKYO FMの前身）でFM最長番組「JET STREAM」が放送開始"
+
+- id: 1967-07-03-62a0805a
+  suppress: "The same event as 1967-07-03-a1eca7ba."
+
+- id: 1968-06-02-cc5e734a
+  title: "福岡市の九州大学大型計算機センターに米空軍のF-4ファントム偵察機が墜落"
+
+- id: 1968-06-02-747e9105
+  suppress: "The same event as 1968-06-02-cc5e734a."
+
+- id: 1968-06-26-4950614b
+  title: "小笠原諸島の日本復帰"
+
+- id: 1968-06-26-1f189e65
+  suppress: "The same event as 1968-06-26-4950614b."
+
+- id: 1968-07-07-4d1c4d71
+  suppress: "The same event as 1968-07-07-c30b85db."
+
+- id: 1968-08-18-92a016e0
+  suppress: "The same event as 1968-08-18-f5970ed1."
+
+- id: 1968-10-21-923b92da
+  suppress: "The same event as 1968-10-21-71685b0c."
+
+- id: 1968-11-02-f56ceb2e
+  importance: 37.1
+
+- id: 1968-11-02-72d430d5
+  suppress: "The same event as 1968-11-02-f56ceb2e."
+
+- id: 1969-02-11-7b3aa9c1
+  suppress: "The same event as 1969-02-11-f6697dde."
+
+- id: 1969-06-10-ffdbf140
+  suppress: "The same event as 1969-06-10-7b24348e."
+
+- id: 1969-06-12-464f0f82
+  suppress: "The same event as 1969-06-12-2ce7e50e."
+
+- id: 1969-07-20-f868c1bb
+  suppress: "The same event as 1969-07-20-87c1bf64."
+
+- id: 1969-10-10-93b5e7b0
+  title: "日本の巨人、金田正一投手が400勝達成"
+
+- id: 1969-10-10-ff6334aa
+  suppress: "The same event as 1969-10-10-93b5e7b0."
+
+- id: 1971-01-24-3ecdff3d
+  suppress: "The same event as 1971-01-24-1acf4bfc."
+
+- id: 1971-06-17-772a7d3b
+  suppress: "The same event as 1971-06-17-4b4b082f."
+
+- id: 1971-11-14-ecf6e821
+  importance: 58.3
+
+- id: 1971-11-14-79491a46
+  suppress: "The same event as 1971-11-14-ecf6e821."
+
+- id: 1972-05-13-f1bab607
+  title: "大阪・千日デパートで火災、118人が死亡"
+  summary: "大阪市南区（現・中央区）千日前の千日デパートで火災が起き、118人が死亡、81人が負傷した。日本のビル火災で最悪の惨事となった。"
+
+- id: 1972-05-13-123ed6e1
+  suppress: "The same event as 1972-05-13-f1bab607."
+
+- id: 1972-12-27-f7925eed
+  suppress: "The same event as 1972-12-25-257eb29b."
+
+- id: 1973-04-29-c3dfc460
+  title: "ボードゲームのオセロが発売される（4月25日とする説もある）"
+
+- id: 1973-04-29-12b1486e
+  suppress: "The same event as 1973-04-29-c3dfc460."
+
+- id: 1974-07-10-0af2401c
+  suppress: "The same event as 1974-07-10-a78fb33c."
+
+- id: 1975-04-05-dd5124d9
+  suppress: "The same event as 1975-04-05-2d023a3d."
+
+- id: 1976-09-06-2099ddc5
+  suppress: "The same event as 1976-09-06-64ba669e."
+
+- id: 1978-05-20-d3402703
+  suppress: "The same event as 1978-05-20-c1d87161."
+
+- id: 1979-07-01-b6ab670e
+  suppress: "The same event as 1979-07-01-ed0aa39c."
+
+- id: 1980-10-01-8f195695
+  image:
+    src: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/%E7%8E%8B%E8%B2%9E%E6%B2%BB_cropped_from_%E7%8E%8B%E8%B2%9E%E6%B2%BB%E5%8F%97%E9%82%80%E6%96%BC%E3%80%8C2023%E5%B9%B4%E7%AC%AC30%E5%B1%86%E4%BA%9E%E6%B4%B2%E6%A3%92%E7%90%83%E9%8C%A6%E6%A8%99%E8%B3%BD%E3%80%8D%E6%93%94%E4%BB%BB%E9%96%8B%E7%90%83%E5%98%89%E8%B3%93.jpg/960px-%E7%8E%8B%E8%B2%9E%E6%B2%BB_cropped_from_%E7%8E%8B%E8%B2%9E%E6%B2%BB%E5%8F%97%E9%82%80%E6%96%BC%E3%80%8C2023%E5%B9%B4%E7%AC%AC30%E5%B1%86%E4%BA%9E%E6%B4%B2%E6%A3%92%E7%90%83%E9%8C%A6%E6%A8%99%E8%B3%BD%E3%80%8D%E6%93%94%E4%BB%BB%E9%96%8B%E7%90%83%E5%98%89%E8%B3%93.jpg
+    width: 640
+    height: 795
+    credit: https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E8%B2%9E%E6%B2%BB_cropped_from_%E7%8E%8B%E8%B2%9E%E6%B2%BB%E5%8F%97%E9%82%80%E6%96%BC%E3%80%8C2023%E5%B9%B4%E7%AC%AC30%E5%B1%86%E4%BA%9E%E6%B4%B2%E6%A3%92%E7%90%83%E9%8C%A6%E6%A8%99%E8%B3%BD%E3%80%8D%E6%93%94%E4%BB%BB%E9%96%8B%E7%90%83%E5%98%89%E8%B3%93.jpg
+
+- id: 1980-10-12-d56b9923
+  suppress: "The same event as 1980-10-01-8f195695."
+
+- id: 1981-08-26-1f97cc7b
+  title: "宇野ヘディング事件"
+
+- id: 1981-08-26-58a79ba0
+  suppress: "The same event as 1981-08-26-1f97cc7b."
+
+- id: 1982-02-08-ec9f970a
+  suppress: "The same event as 1982-02-08-94a46ef6."
+
+- id: 1982-06-08-2165ad8c
+  title: "ロッキード事件全日空ルートの裁判で橋本登美三郎、佐藤孝行（いずれも政治家）の2人に実刑判決"
+  importance: 94.6
+
+- id: 1982-06-08-13e393ef
+  suppress: "The same event as 1982-06-08-2165ad8c."
+
+- id: 1984-10-25-99eaaf92
+  title: "オーストラリアからコアラ6頭が贈られて日本に初めて上陸"
+
+- id: 1984-10-25-5fde8807
+  suppress: "The same event as 1984-10-25-99eaaf92."
+
+- id: 1984-11-11-9d6ca003
+  suppress: "The same event as 1984-11-11-343383f0."
+
+- id: 1986-01-21-3a8c0f6f
+  suppress: "The same event as 1986-01-21-e4e0f86e."
+
+- id: 1986-02-06-0274aa3e
+  suppress: "The same event as 1986-02-06-73055b79."
+
+- id: 1987-03-05-e48354ce
+  title: "富岡製糸場が閉業式を行い工場を閉鎖。115年の歴史に幕を閉じた"
+
+- id: 1987-03-05-429f4f21
+  suppress: "The same event as 1987-03-05-e48354ce."
+
+- id: 1988-01-05-f722fa07
+  title: "六本木ディスコ照明落下事故。死者3名負傷者14名の大惨事となった"
+
+- id: 1988-01-05-d98533ad
+  suppress: "The same event as 1988-01-05-f722fa07."
+
+- id: 1988-04-10-5c311f1b
+  title: "瀬戸大橋開通"
+
+- id: 1988-04-10-42f33676
+  suppress: "The same event as 1988-04-10-5c311f1b."
+
+- id: 1988-06-18-2afe4734
+  suppress: "The same event as 1988-06-18-caf55cbb."
+
+- id: 1988-09-17-d68a76ec
+  title: "ソウルオリンピックが開幕"
+  summary: "第24回夏季オリンピックが大韓民国のソウルで開幕（10月2日まで）。日本代表は選手259名、役員78名。"
+
+- id: 1988-09-17-b2d0c658
+  suppress: "The same event as 1988-09-17-d68a76ec."
+
+- id: 1988-09-21-e5ca4d82
+  title: "日本のロックユニット・B'zがCDデビュー"
+
+- id: 1988-09-21-7a477e21
+  suppress: "The same event as 1988-09-21-e5ca4d82."
+
+- id: 1989-02-24-2931ce06
+  suppress: "The same event as 1989-02-24-d5c1cae7."
+
+- id: 1989-04-21-a4559793
+  title: "任天堂の携帯型ゲーム機「ゲームボーイ」が発売開始"
+
+- id: 1989-04-21-dd7c81e9
+  suppress: "The same event as 1989-04-21-a4559793."
+
+- id: 1989-08-10-6b0433b1
+  suppress: "The same event as 1989-08-10-30682a23."
+
+- id: 1989-10-14-241674a1
+  suppress: "The same event as 1989-10-14-97bcf5dd."
+
+- id: 1989-12-18-26f74f62
+  suppress: "The same event as 1989-12-18-c326baa4."
+
+- id: 1990-02-14-2992d2a2
+  suppress: "The same event as 1990-02-14-468844f6."
+
+- id: 1990-02-18-e1a9f0c5
+  suppress: "The same event as 1990-02-18-b84880b8."
+
+- id: 1990-03-03-e79df941
+  suppress: "The same event as 1990-03-03-2f5f7268."
+
+- id: 1990-10-21-3115ffa9
+  suppress: "The same event as 1990-10-21-20a1e5e4."
+
+- id: 1991-11-28-49a95342
+  suppress: "The same event as 1991-11-28-b17d0fe2."
+
+- id: 1993-10-11-60995ebc
+  title: "エリツィンロシア連邦大統領が日本を訪問"
+
+- id: 1993-10-11-143004fe
+  suppress: "The same event as 1993-10-11-60995ebc."
+
+- id: 1994-04-23-b7103d0e
+  title: "井の頭公園バラバラ殺人事件発覚"
+
+- id: 1994-04-23-320866c4
+  suppress: "The same event as 1994-04-23-b7103d0e."
+
+- id: 1994-11-06-6583bd68
+  title: "ナリタブライアンが菊花賞を制し、史上5頭目の三冠馬に"
+  summary: "ナリタブライアンが菊花賞を勝ち、シンボリルドルフ以来10年ぶり、日本競馬史上5頭目の三冠馬に。"
+
+- id: 1994-11-06-456cbc35
+  suppress: "The same event as 1994-11-06-6583bd68."
+
+- id: 1995-04-23-5127ff2f
+  title: "オウム真理教事件：教団幹部の村井秀夫が刺殺される（村井秀夫刺殺事件）"
+
+- id: 1995-04-23-1c94a197
+  suppress: "The same event as 1995-04-23-5127ff2f."
+
+- id: 1995-08-15-91a59b36
+  title: "村山談話発表"
+
+- id: 1995-08-15-2dfe18e1
+  suppress: "The same event as 1995-08-15-91a59b36."
+
+- id: 1995-11-23-e907937e
+  suppress: "The same event as 1995-11-23-8a73b54f."
+
+- id: 1996-01-08-9156efdc
+  suppress: "The same event as 1996-01-08-1d95eb96."
+
+- id: 1996-02-14-f77a50b4
+  suppress: "The same event as 1996-02-14-5b7304d3."
+
+- id: 1996-02-27-9b329657
+  title: "『ポケットモンスター 赤・緑』発売"
+  summary: "任天堂「ポケットモンスター 赤・緑」発売。翌年以降からアニメなどのメディアミックスにより長期的ブームとなりロールプレイングゲームにおいて、販売本数世界一を記録した。"
+
+- id: 1996-02-27-5c5d6872
+  suppress: "The same event as 1996-02-27-9b329657."
+
+- id: 1996-06-08-77b5b745
+  suppress: "The same event as 1996-06-08-87d3196b."
+
+- id: 1996-07-20-d1724c9c
+  suppress: "The same event as 1996-07-20-49b61423."
+
+- id: 1997-12-16-4520c2be
+  title: "この日放送されたテレビアニメ『ポケットモンスター』が原因で、ポケモンショックが発生する"
+  importance: 79.8
+
+- id: 1997-12-16-ccf6c491
+  suppress: "The same event as 1997-12-16-4520c2be."
+
+- id: 1998-02-07-84036d45
+  suppress: "The same event as 1998-02-07-fe3f0448."
+
+- id: 1998-09-04-b3c1a684
+  suppress: "The same event as 1998-09-04-ai-google."
+
+- id: 2000-01-01-ada3d59f
+  importance: 98.7
+
+- id: 2000-01-01-9d5f896d
+  suppress: "The same event as 2000-01-01-ada3d59f."
+
+- id: 2000-03-04-b8668770
+  suppress: "The same event as 2000-03-04-3c4934da."
+
+- id: 2001-01-01-b1e4904f
+  title: "1985年つくば科学万博「ポストカプセル2001」に投函された手紙300万通以上が配達された"
+
+- id: 2001-01-01-2ef9b3ae
+  suppress: "The same event as 2001-01-01-b1e4904f."
+
+- id: 2001-01-06-2e57165e
+  suppress: "The same event as 2001-01-06-0ebd98fb."
+
+- id: 2001-02-09-17e2e9c0
+  title: "宇和島水産高等学校の実習船がアメリカ海軍の原子力潜水艦にハワイ沖で衝突されるえひめ丸事故発生"
+  importance: 83.7
+
+- id: 2001-02-09-4d8da297
+  suppress: "The same event as 2001-02-09-17e2e9c0."
+
+- id: 2001-02-22-cb0cbcf3
+  title: "コロンビア邦人副社長誘拐事件発生"
+
+- id: 2001-02-22-badf1101
+  suppress: "The same event as 2001-02-22-cb0cbcf3."
+
+- id: 2001-03-31-a8e14cb2
+  suppress: "The same event as 2001-03-31-d32d3e34."
+
+- id: 2001-04-01-6f18a13e
+  importance: 35.6
+
+- id: 2001-04-01-3faffea8
+  suppress: "The same event as 2001-04-01-6f18a13e."
+
+- id: 2001-05-20-7f6128d8
+  title: "ウィキペディア日本語版が開設される"
+  summary: "日本語版を含む13の非英語版ウィキペディアが発足、以後多言語化される。"
+
+- id: 2001-05-20-179e7309
+  suppress: "The same event as 2001-05-20-7f6128d8."
+
+- id: 2001-07-13-ee9ecdbd
+  suppress: "The same event as 2001-07-13-5816c5dc."
+
+- id: 2001-08-16-cfde0eb1
+  importance: 28.3
+
+- id: 2001-08-16-d4f0680f
+  suppress: "The same event as 2001-08-16-cfde0eb1."
+
+- id: 2001-09-11-cac5d615
+  suppress: "The same event as 2001-09-11-038f51ad."
+
+- id: 2001-12-01-14550438
+  suppress: "The same event as 2001-12-01-de196df2."
+
+- id: 2002-05-08-8f9ce420
+  suppress: "The same event as 2002-05-08-40ffdbfa."
+
+- id: 2002-09-17-405e1cec
+  suppress: "The same event as 2002-09-17-7fbce5e3."
+
+- id: 2003-05-09-4d307937
+  title: "小惑星探査機はやぶさがM-V5号機によって内之浦宇宙空間観測所から打ち上げられる"
+
+- id: 2003-05-09-dd021e51
+  suppress: "The same event as 2003-05-09-4d307937."
+
+- id: 2003-10-19-e7f5085a
+  title: "スティルインラブが桜花賞・オークス・秋華賞と、17年ぶり史上2頭目の牝馬三冠を達成"
+  summary: "スティルインラブが桜花賞・オークス・秋華賞と、17年ぶり史上2頭目の牝馬三冠を達成。"
+  importance: 96.2
+  image:
+    src: https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/2003-4-13-StillinLove.JPG/960px-2003-4-13-StillinLove.JPG
+    width: 640
+    height: 427
+    credit: https://commons.wikimedia.org/wiki/File:2003-4-13-StillinLove.JPG
+
+- id: 2003-10-19-362d2c2d
+  suppress: "The same event as 2003-10-19-e7f5085a."
+
+- id: 2003-11-29-07079593
+  title: "イラク北部で日本大使館の公用車が襲撃され、日本人外交官の奥克彦と井ノ上正盛の2人が死亡"
+  importance: 76.1
+
+- id: 2003-11-29-d9874a85
+  suppress: "The same event as 2003-11-29-07079593."
+
+- id: 2004-01-01-96fc071e
+  importance: 39.9
+
+- id: 2004-01-01-4776cc16
+  suppress: "The same event as 2004-01-01-96fc071e."
+
+- id: 2004-01-30-bed06a3d
+  title: "東急東横線の横浜駅 - 桜木町駅間の運行終了"
+
+- id: 2004-01-30-0bc57fa9
+  suppress: "The same event as 2004-01-30-bed06a3d."
+
+- id: 2004-02-04-fcf81bb5
+  suppress: "The same event as 2004-02-04-ai-facebook."
+
+- id: 2004-02-29-80ded96a
+  title: "日本テレビが麹町の旧社屋から汐留の新社屋（日本テレビタワー）に移転"
+
+- id: 2004-02-29-4ae08a87
+  suppress: "The same event as 2004-02-29-80ded96a."
+
+- id: 2004-04-01-9629409f
+  title: "帝都高速度交通営団（営団地下鉄）が民営化し東京地下鉄運行開始"
+
+- id: 2004-04-01-a0e2d68b
+  suppress: "The same event as 2004-04-01-9629409f."
+
+- id: 2004-06-20-41311759
+  suppress: "The same event as 2004-06-20-9b746569."
+
+- id: 2004-10-23-a760b029
+  title: "新潟県中越地震"
+
+- id: 2004-10-23-5dda316a
+  suppress: "The same event as 2004-10-23-a760b029."
+
+- id: 2005-03-25-d72a4b12
+  title: "愛・地球博（愛知万博）が開幕"
+  summary: "愛知県で「愛・地球博」（2005年日本国際博覧会）が開幕。9月25日までの185日間に、約2,205万人が来場した。"
+
+- id: 2005-03-25-87c037ed
+  suppress: "The same event as 2005-03-25-d72a4b12."
+
+- id: 2005-10-23-7df07ce6
+  title: "ディープインパクトが無敗で三冠を達成"
+  summary: "武豊騎手騎乗のディープインパクトがこの日行われた菊花賞に勝利し、1994年のナリタブライアン以来史上6頭目のクラシック三冠制覇を達成。無敗の三冠馬は、1984年のシンボリルドルフ以来史上2頭目となる。"
+  importance: 84.4
+
+- id: 2005-10-23-937d468c
+  suppress: "The same event as 2005-10-23-7df07ce6."
+
+- id: 2006-03-03-85a29a4b
+  title: "第1回ワールド・ベースボール・クラシックが開幕"
+  summary: "第1回ワールド・ベースボール・クラシック（WBC）1次リーグ予選の「アジア・ラウンド」が、東京ドームで開幕。"
+  importance: 63.5
+  image:
+    src: https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/World_Baseball_Classic_logo.svg/960px-World_Baseball_Classic_logo.svg.png
+    width: 640
+    height: 256
+    credit: https://commons.wikimedia.org/wiki/File:World_Baseball_Classic_logo.svg
+
+- id: 2006-03-03-78bc901b
+  suppress: "The same event as 2006-03-03-85a29a4b."
+
+- id: 2006-09-26-ed6f2421
+  title: "安倍晋三が日本の第90代内閣総理大臣に就任し、第1次安倍内閣発足"
+
+- id: 2006-09-26-f2437353
+  suppress: "The same event as 2006-09-26-ed6f2421."
+
+- id: 2007-03-04-dae25815
+  suppress: "The same event as 2007-03-04-479a547a."
+
+- id: 2007-04-11-ed5cdbeb
+  suppress: "The same event as 2007-04-11-c2008e02."
+
+- id: 2007-09-14-330d965f
+  suppress: "The same event as 2007-09-14-57848416."
+
+- id: 2008-01-30-fbe2607c
+  title: "中国製冷凍餃子中毒事件が発生"
+
+- id: 2008-01-30-3aebafb8
+  suppress: "The same event as 2008-01-30-fbe2607c."
+
+- id: 2008-02-22-1b570143
+  suppress: "The same event as 2008-02-22-96e08206."
+
+- id: 2008-04-10-5e05f82d
+  title: "チベット仏教最高指導者ダライ・ラマ14世、日本への立ち寄り後、アメリカ合衆国訪問"
+
+- id: 2008-04-10-8bc9f0f9
+  suppress: "The same event as 2008-04-10-5e05f82d."
+
+- id: 2008-08-08-ef440c52
+  suppress: "The same event as 2008-08-08-484c928d."
+
+- id: 2009-01-23-b9d42173
+  importance: 98.6
+
+- id: 2009-01-23-ec4a4900
+  suppress: "The same event as 2009-01-23-b9d42173."
+
+- id: 2009-03-23-c3f22b57
+  suppress: "The same event as 2009-03-23-fb408d56."
+
+- id: 2009-03-25-366fd342
+  suppress: "The same event as 2009-03-25-a3bbd8cc."
+
+- id: 2009-08-18-b772a6ce
+  title: "日産自動車が本社をグローバル本社ビル（横浜市西区）内に移転"
+  importance: 37.1
+
+- id: 2009-08-18-ff21b6cf
+  suppress: "The same event as 2009-08-18-b772a6ce."
+
+- id: 2009-08-30-842fbcdb
+  title: "第45回衆議院議員選挙で民主党が大勝、自民党が下野"
+  importance: 45.7
+
+- id: 2009-08-30-cb8451f2
+  suppress: "The same event as 2009-08-30-842fbcdb."
+
+- id: 2009-11-01-baab7786
+  title: "オバマ米大統領が初来日"
+
+- id: 2009-11-13-bb13a6a2
+  suppress: "The same event as 2009-11-01-baab7786."
+
+- id: 2010-12-04-9e8d2373
+  suppress: "The same event as 2010-12-04-b728185f."
+
+- id: 2011-03-11-0fd50a5d
+  suppress: "The same event as 2011-03-11-8f5c114a."
+
+- id: 2011-04-15-518f362b
+  title: "RIRのうち、APNICの管理するIPv4アドレスが最初に枯渇した（IPアドレス枯渇問題）"
+
+- id: 2011-04-15-f00ff4b4
+  suppress: "The same event as 2011-04-15-518f362b."
+
+- id: 2011-07-24-889d59a2
+  image:
+    src: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Distant_view_of_Rikuzentakata.jpg/960px-Distant_view_of_Rikuzentakata.jpg
+    width: 640
+    height: 428
+    credit: https://commons.wikimedia.org/wiki/File:Distant_view_of_Rikuzentakata.jpg
+
+- id: 2011-07-24-e7db7804
+  suppress: "The same event as 2011-07-24-889d59a2."
+
+- id: 2011-09-02-b49c030e
+  suppress: "The same event as 2011-09-02-8c9e7705."
+
+- id: 2011-10-11-d5f863ed
+  suppress: "The same event as 2011-10-11-47bf0239."
+
+- id: 2012-02-29-02f08d7b
+  title: "墨田区に自立式鉄塔としては世界一となる高さ634mの東京スカイツリー竣工"
+
+- id: 2012-02-29-9b695753
+  suppress: "The same event as 2012-02-29-02f08d7b."
+
+- id: 2012-05-20-1defe5a8
+  suppress: "The same event as 2012-05-20-765d44bf."
+
+- id: 2012-06-04-62e548ee
+  suppress: "The same event as 2012-06-04-b49b2e12."
+
+- id: 2012-08-10-60b5b5e5
+  suppress: "The same event as 2012-08-10-6df98e13."
+
+- id: 2012-12-07-0df16ccb
+  suppress: "The same event as 2012-12-07-30a2f395."
+
+- id: 2013-03-02-0ce54a3a
+  title: "「2013 ワールド・ベースボール・クラシック」（第3回WBC）開催"
+
+- id: 2013-03-02-337b3ff6
+  suppress: "The same event as 2013-03-02-0ce54a3a."
+
+- id: 2013-06-22-e9fdeb47
+  suppress: "The same event as 2013-06-22-e82c9fca."
+
+- id: 2013-09-07-3581396b
+  suppress: "The same event as 2013-09-07-e4766bce."
+
+- id: 2014-04-09-809a25ea
+  suppress: "The same event as 2014-04-09-bb691f65."
+
+- id: 2015-06-07-29ac5f54
+  title: "ドイツのエルマウ城で第41回先進国首脳会議（G7サミット）が開催"
+
+- id: 2015-06-07-163148f1
+  suppress: "The same event as 2015-06-07-29ac5f54."
+
+- id: 2015-07-29-4d419e7d
+  title: "Microsoft Windows 10 の無料アップグレード提供開始"
+
+- id: 2015-07-29-b2ea5a95
+  suppress: "The same event as 2015-07-29-4d419e7d."
+
+- id: 2015-12-31-be0ebc3c
+  importance: 88.9
+
+- id: 2015-12-31-5cdf4779
+  suppress: "The same event as 2015-12-31-be0ebc3c."
+
+- id: 2016-06-01-4bb3ec44
+  importance: 98.8
+
+- id: 2016-06-08-d5725e1d
+  suppress: "The same event as 2016-06-01-4bb3ec44."
+
+- id: 2018-01-31-c6975917
+  title: "世界各地で「スーパー・ブルー・ブラッドムーン」が観測された"
+
+- id: 2018-01-31-e30416b9
+  suppress: "The same event as 2018-01-31-c6975917."
+
+- id: 2018-07-06-3e0dba4a
+  suppress: "The same event as 2018-07-06-3bdca583."
+
+- id: 2018-07-28-cba55c15
+  suppress: "The same event as 2018-07-28-547c20a5."
+
+- id: 2018-09-06-10ffa76b
+  suppress: "The same event as 2018-09-06-99d8643b."
+
+- id: 2019-06-13-409ff953
+  suppress: "The same event as 2019-06-13-be61c23c."
+
+- id: 2019-06-18-71a14b7e
+  title: "山形県沖を震源とする地震が発生し、新潟県村上市で、震度6強を観測。津波も観測された"
+
+- id: 2019-06-18-7d23f878
+  suppress: "The same event as 2019-06-18-71a14b7e."
+
+- id: 2019-07-18-f685736d
+  title: "京都アニメーション第1スタジオが侵入した男によって放火され、36人が死亡した"
+
+- id: 2019-07-18-933fed77
+  suppress: "The same event as 2019-07-18-f685736d."
+
+- id: 2019-10-01-15427895
+  importance: 75
+
+- id: 2019-10-01-c40606bc
+  suppress: "The same event as 2019-10-01-15427895."
+
+- id: 2019-11-02-c4da35f5
+  suppress: "The same event as 2019-11-02-457bedbc."
+
+- id: 2019-11-30-d7441a2c
+  suppress: "The same event as 2019-11-30-4e0c8246."
+
+- id: 2021-02-13-bf980d55
+  title: "日本・福島県沖を震源とする、マグニチュード(M)7.3の地震が発生"
+
+- id: 2021-02-13-0d75381e
+  suppress: "The same event as 2021-02-13-bf980d55."
+
+- id: 2021-03-23-a3e295c3
+  title: "スエズ運河でコンテナ船が座礁し、運河をふさぐ"
+  importance: 84.4
+
+- id: 2021-03-01-8cc54f47
+  suppress: "The same event as 2021-03-23-a3e295c3."
+
+- id: 2021-06-11-8d7df404
+  suppress: "The same event as 2021-06-01-4cff9f41."
+
+- id: 2021-08-08-6fe06100
+  suppress: "The same event as 2021-08-08-23167c06."
+
+- id: 2021-09-03-0cf4a2fb
+  title: "菅義偉首相が自民党総裁選への不出馬を表明"
+  summary: "内閣総理大臣の菅義偉が、同月に実施される自民党総裁選に立候補しないことを表明した。このため、自身の自民党総裁の任期満了に伴い自民党総裁および内閣総理大臣を退任することになる。"
+
+- id: 2021-09-03-493ac829
+  suppress: "The same event as 2021-09-03-0cf4a2fb."
+
+- id: 2021-09-05-e0b0f766
+  suppress: "The same event as 2021-09-05-408230ea."
+
+- id: 2021-10-04-72852dcf
+  title: "岸田内閣が発足"
+  summary: "菅義偉内閣が総辞職。第205臨時国会が召集され、内閣総理大臣指名選挙が行われた。自民党総裁の岸田文雄が第100代内閣総理大臣に選ばれ、岸田内閣が発足した。"
+
+- id: 2021-10-04-1cbd53fe
+  suppress: "The same event as 2021-10-04-72852dcf."
+
+- id: 2021-10-20-a2758cf8
+  title: "11時43分頃、阿蘇山が爆発的噴火"
+
+- id: 2021-10-20-e6747602
+  suppress: "The same event as 2021-10-20-a2758cf8."
+
+- id: 2021-10-28-c9defc6f
+  suppress: "The same event as 2021-10-28-ai-meta."
+
+- id: 2021-10-31-5250350c
+  title: "第49回衆議院議員総選挙"
+  summary: "岸田内閣が発足して27日後に、第49回衆議院議員総選挙が行われた。自由民主党が261議席を得て単独で絶対安定多数を確保し、立憲民主党は96議席に減らした。"
+
+- id: 2021-10-31-9a384273
+  suppress: "The same event as 2021-10-31-5250350c."
+
+- id: 2021-11-01-7b662709
+  suppress: "The same event as 2021-11-01-c36dc62b."
+
+- id: 2022-04-19-02e50b0c
+  suppress: "The same event as 2022-04-19-d784e2a0."
+
+- id: 2022-06-26-e0492f1c
+  importance: 53.7
+
+- id: 2022-06-26-5e4ddf2b
+  suppress: "The same event as 2022-06-26-e0492f1c."
+
+- id: 2022-09-01-9956f858
+  suppress: "The same event as 2022-09-01-889b2d43."
+
+- id: 2022-10-29-bf581052
+  title: "ソウルの梨泰院で群衆事故、159人が死亡"
+  summary: "ハロウィーンを前にした土曜日の夜、ソウルの繁華街・梨泰院の狭い坂道に人が密集して折り重なり、159人が死亡した。日本人の女性2人も亡くなった。"
+
+- id: 2022-10-29-c4d6ecdd
+  suppress: "The same event as 2022-10-29-bf581052."
+
+- id: 2022-11-01-333ba753
+  suppress: "The same event as 2022-11-01-241b2e7f."
+
+- id: 2023-01-01-e15a9d55
+  title: "日本が国際連合安全保障理事会非常任理事国に就任（加盟国最多12回目）。任期は2024年末まで"
+
+- id: 2023-01-01-8629e531
+  suppress: "The same event as 2023-01-01-e15a9d55."
+
+- id: 2023-03-21-08c23933
+  title: "岸田首相がウクライナを訪問"
+  summary: "（現地時間）内閣総理大臣の岸田文雄、インドからチャーター機でポーランド・ジェシュフ＝ヤションカ空港へ移動し、同地から列車にてウクライナを訪問、ロシアにより多数の民間人虐殺が行われたブチャを訪問後、首都キーウでウクライナ大統領のウォロディミル・ゼレンスキーと首脳会談。岸田は、ゼレンスキーに厳島の必勝しゃもじと宮島焼（宮島御砂焼き）の折鶴ランプを贈呈。"
+  importance: 89.5
+  image:
+    src: https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Flag_of_Poland.svg/960px-Flag_of_Poland.svg.png
+    width: 640
+    height: 400
+    credit: https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg
+
+- id: 2023-03-21-d9326831
+  suppress: "The same event as 2023-03-21-08c23933."
+
+- id: 2023-04-15-06aa5fcb
+  suppress: "The same event as 2023-04-15-089c49ee."
+
+- id: 2023-05-19-6e30f71b
+  suppress: "The same event as 2023-05-19-46ce2a6e."
+
+- id: 2023-07-15-b6fba48d
+  suppress: "The same event as 2023-07-15-a73ffa41."
+
+- id: 2023-09-09-fce6bf1c
+  suppress: "The same event as 2023-09-09-692f6dad."
+
+- id: 2025-01-08-c97eff46
+  title: "日本被団協が2024年にノーベル平和賞を受賞したことを受けて石破茂総理と面会する"
+
+- id: 2025-01-08-90325f1e
+  suppress: "The same event as 2025-01-08-c97eff46."
+
+- id: 2025-03-03-fe0a819e
+  suppress: "The same event as 2025-03-03-7e88ebae."
+
+- id: 2025-04-13-e3c90bc4
+  title: "大阪・関西万博が開幕"
+  summary: "2025年日本国際博覧会（大阪・関西万博）が開幕（12日に開会式）。165の国・地域・国際機関が公式参加。10月13日まで。"
+
+- id: 2025-04-13-508fc182
+  suppress: "The same event as 2025-04-13-e3c90bc4."
+
+- id: 2025-09-13-9e539532
+  suppress: "The same event as 2025-09-13-547742d8."
+
+- id: 2025-10-10-21a0090b
+  importance: 48.9
+
+- id: 2025-10-10-3fd47052
+  suppress: "The same event as 2025-10-10-21a0090b."
+
+- id: 2025-10-15-a3d764b6
+  suppress: "The same event as 2025-10-15-83989741."
+
+- id: 2026-02-08-7fbd7d68
+  suppress: "The same event as 2026-02-08-d6ad8d08."
+
+- id: 2026-02-12-7b374c26
+  suppress: "The same event as 2026-02-12-13496ef3."
+
+- id: 2026-08-13-67810805
+  title: "ロシア大統領府はプーチン大統領が北方領土の択捉島を訪問したと発表。プーチンの北方領土訪問は初"
+
+- id: 2026-08-13-6ac59b43
+  suppress: "The same event as 2026-08-13-67810805."
+
+- id: 2026-09-13-6eedac4d
+  title: "沖縄県知事選挙が執行され、新人の古謝玄太が現職の玉城デニーらを破って初当選"
+
+- id: 2026-09-13-29bc5734
+  suppress: "The same event as 2026-09-13-6eedac4d."
+
+- id: 2026-09-19-865fe427
+  suppress: "The same event as 2026-09-19-ef678c48."
+
+# Better titles or texts for copies that stay
+- id: 1975-04-05-2d023a3d
+  title: "『秘密戦隊ゴレンジャー』放送開始"
+  summary: "特撮テレビ番組『秘密戦隊ゴレンジャー』（東映・NET系）の放送が始まった。のちに「スーパー戦隊シリーズ」の第1作に数えられる。"
+
+- id: 1996-01-08-1d95eb96
+  title: "アニメ『名探偵コナン』放送開始"
+  summary: "青山剛昌の漫画を原作とするテレビアニメ『名探偵コナン』が、読売テレビの制作により日本テレビ系列で始まった。"
+
+- id: 2001-12-01-de196df2
+  title: "愛子内親王が誕生"
+  summary: "皇太子徳仁親王（後の第126代天皇）と雅子妃の第1子、敬宮愛子内親王が誕生した。"
+
+- id: 2012-05-20-765d44bf
+  title: "日本など太平洋の各地で金環日食"
+  summary: "中国南部から日本、北太平洋、アメリカ西部にかけて金環日食が見られた。日付変更線の西側にあたる日本では21日の朝で、東京や名古屋、大阪でも太陽が環になった。"

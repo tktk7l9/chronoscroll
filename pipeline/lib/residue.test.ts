@@ -52,10 +52,11 @@ describe('findResidue', () => {
 		expect(findResidue(text)).toContain(name);
 	});
 
-	it('flags a bare date and an interlanguage link', () => {
+	it('flags a bare date and a link shown as wikitext', () => {
 		for (const text of ['13日', '8月31日', '6月5日・6日']) expect(findResidue(text)).toEqual(['date_only']);
 		expect(findResidue('6月5日の朝に開業')).toEqual([]);
 		expect(findResidue('大爆発。(:en:Ufa train disaster)')).toEqual(['interlanguage_link']);
+		expect(findResidue('[https://example.com/ 日本空手協会] 設立')).toEqual(['external_link']);
 	});
 
 	it('flags a particle whose word was dropped with a template', () => {

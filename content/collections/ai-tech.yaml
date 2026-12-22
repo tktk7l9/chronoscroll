@@ -100,6 +100,11 @@ entries:
     category: economy
     region: world
     importance: 97.5
+    image:
+      src: https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/960px-Googleplex_HQ_%28cropped%29.jpg
+      width: 640
+      height: 468
+      credit: https://commons.wikimedia.org/wiki/File:Googleplex_HQ_(cropped).jpg
     sources:
       - { label: "Wikipedia: Google", url: "https://ja.wikipedia.org/wiki/Google" }
       - { label: "Wikipedia (英語): Google", url: "https://en.wikipedia.org/wiki/Google" }
@@ -112,6 +117,11 @@ entries:
     category: economy
     region: world
     importance: 96
+    image:
+      src: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Mark_Zuckerberg_%282025%29_%28cropped%29.jpg/960px-Mark_Zuckerberg_%282025%29_%28cropped%29.jpg
+      width: 640
+      height: 855
+      credit: https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg
     sources:
       - { label: "Wikipedia: Facebook", url: "https://ja.wikipedia.org/wiki/Facebook" }
       - { label: "Wikipedia (英語): Facebook", url: "https://en.wikipedia.org/wiki/Facebook" }
@@ -291,6 +301,11 @@ entries:
     category: economy
     region: world
     importance: 92
+    image:
+      src: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Facebook_Campus%2C_Menlo_Park%2C_CA.jpg/960px-Facebook_Campus%2C_Menlo_Park%2C_CA.jpg
+      width: 640
+      height: 427
+      credit: https://commons.wikimedia.org/wiki/File:Facebook_Campus%2C_Menlo_Park%2C_CA.jpg
     sources:
       - { label: "Wikipedia: メタ (企業)", url: "https://ja.wikipedia.org/wiki/メタ_(企業)" }
     relatedIds: ["2004-02-04-ai-facebook", "2022-06-11-ai-lamda"]
