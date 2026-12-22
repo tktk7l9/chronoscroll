@@ -52,6 +52,44 @@ describe('findResidue', () => {
 		expect(findResidue(text)).toContain(name);
 	});
 
+	it('flags a bare date and an interlanguage link', () => {
+		for (const text of ['13日', '8月31日', '6月5日・6日']) expect(findResidue(text)).toEqual(['date_only']);
+		expect(findResidue('6月5日の朝に開業')).toEqual([]);
+		expect(findResidue('大爆発。(:en:Ufa train disaster)')).toEqual(['interlanguage_link']);
+	});
+
+	it('flags a particle whose word was dropped with a template', () => {
+		for (const text of [
+			'がOPECを離脱した。',
+			'消費税がからに引き上げられた。',
+			'国別には、が約509万人で世界最多。',
+			'日本とパラオはに正式に国交を樹立。',
+			'極東委員会（、略称：FEC）の設立が決定。',
+			'との国境地帯で起きた衝突。',
+			'パルクールのの最初の開催となる。',
+			'開催されたの女子パラレル大回転で優勝。',
+			'。大統領が発令する。',
+		]) {
+			expect(findResidue(text), text).toEqual(['lost_word']);
+		}
+	});
+
+	it('does not take a kana word for a dropped one', () => {
+		for (const text of [
+			'はやぶさ2が着陸。',
+			'はとバスが60周年。',
+			'のじぎく兵庫国体が開幕',
+			'がん研究会が発足',
+			'お年玉付年賀はがきを発売',
+			'第1戦引き分けののち3連敗',
+			'能登線がのと鉄道に転換',
+			'50%を超えた、と発表した。',
+			'でんでん太鼓が流行',
+		]) {
+			expect(findResidue(text), text).toEqual([]);
+		}
+	});
+
 	it('does not flag a season word that is part of the sentence', () => {
 		expect(findResidue('夏の甲子園で初優勝。')).toEqual([]);
 		expect(findResidue('春闘で賃上げ率が過去最高に。')).toEqual([]);

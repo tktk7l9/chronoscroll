@@ -21,6 +21,26 @@ export interface ResiduePattern {
 /** Separators used between a date and the body on the year pages (see SEP in wikitext.ts) */
 const SEP = '[-–—−‐]';
 
+/** A kanji, katakana, letter or digit: where a Japanese word that a particle follows or precedes starts or ends */
+const WORD = '[\\u4e00-\\u9fff々ァ-ヴーA-Za-z0-9]';
+
+/**
+ * Particles in places Japanese does not allow, so the word they belong to is missing: at the start of the text, after
+ * a comma or an opening bracket, or two in a row (「消費税がからに引き上げられた」). A particle that is the start of a
+ * word written in kana (はやぶさ, のじぎく, がん) does not match, because a word character must follow.
+ */
+const LOST_WORD = new RegExp(
+	[
+		`^(?:が|を|は|へ|で|と|との|とにより)(?=${WORD})`,
+		'^[、。]',
+		`[、（](?:が|を|は|へ)(?=${WORD})`,
+		'（、',
+		`(?<=${WORD})(?:はに|がに|をを|がが|のの|にに)(?=${WORD})`,
+		`(?<=${WORD})がからに`,
+		'(?:された|されている)の(?=男子|女子)',
+	].join('|'),
+);
+
 export const RESIDUE_PATTERNS: readonly ResiduePattern[] = [
 	{ name: 'braces', description: 'unclosed template, usually a <ref>{{Cite …}} that spans lines', re: /\{\{|\}\}/ },
 	{ name: 'wikilink', description: '[[…]] that spans lines (file links)', re: /\[\[|\]\]/ },
@@ -61,6 +81,17 @@ export const RESIDUE_PATTERNS: readonly ResiduePattern[] = [
 	},
 	{ name: 'double_punct', description: '「。。」 or 「、、」', re: /。。|、、/ },
 	{ name: 'empty_quote', description: '「」 left by a dropped template', re: /「」|『』/ },
+	{
+		name: 'date_only',
+		description: 'a bare date with no event text (the parent line of nested events)',
+		re: /^(?:\d{1,2}月)?\d{1,2}日(?:[・、〜～\-–−]\s*(?:\d{1,2}月)?\d{1,2}日)?。?$/,
+	},
+	{ name: 'interlanguage_link', description: '「:en:…」, a link to another Wikipedia shown as text', re: /:[a-z]{2,3}:/ },
+	{
+		name: 'lost_word',
+		description: 'a particle with no word before it: a dropped {{USA}}-style template (「がOPECを離脱した」, 「国別には、が約…」)',
+		re: LOST_WORD,
+	},
 ];
 
 const BRACKET_PAIRS: readonly [string, string][] = [
