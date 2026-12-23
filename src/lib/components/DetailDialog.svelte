@@ -78,7 +78,7 @@
 
 <dialog
 	bind:this={dialog}
-	class:closing
+	class={{ closing }}
 	aria-labelledby="detail-title"
 	onclose={() => onclose()}
 	oncancel={(e) => {

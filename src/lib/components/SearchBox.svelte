@@ -143,8 +143,7 @@
 							role="option"
 							tabindex="-1"
 							aria-selected={i === activeIndex}
-							class="hit"
-							class:active={i === activeIndex}
+							class={['hit', { active: i === activeIndex }]}
 							onmousedown={(e) => {
 								e.preventDefault();
 								choose(hit);

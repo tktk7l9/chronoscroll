@@ -480,9 +480,7 @@
 <!-- style:height is not added during SSR (inline style attributes violate the strict CSP).
      Before ready, a CSS min-height placeholder keeps the footer off screen to prevent CLS -->
 <div
-	class="timeline"
-	class:single={columns === 1}
-	class:is-ready={ready}
+	class={['timeline', { single: columns === 1, 'is-ready': ready }]}
 	style:height={ready ? `${height}px` : undefined}
 	ondblclick={onDblClick}
 	role="presentation"

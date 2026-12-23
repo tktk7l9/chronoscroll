@@ -59,7 +59,7 @@
 
 		<ol class="items">
 			{#each c.events as ev (ev.id)}
-				{@const wareki = formatWareki(ev.date)}
+				{const wareki = $derived(formatWareki(ev.date))}
 				<li data-cat={ev.category}>
 					<p class="when">
 						<time datetime={ev.date}>{formatEventDate(ev.date, ev.precision)}</time>
