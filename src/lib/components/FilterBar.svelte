@@ -34,8 +34,7 @@
 		{#each regions as r (r.value)}
 			<button
 				type="button"
-				class="chip"
-				class:on={filter.regions?.has(r.value) ?? false}
+				class={['chip', { on: filter.regions?.has(r.value) }]}
 				aria-pressed={filter.regions?.has(r.value) ?? false}
 				onclick={() => toggleRegion(r.value)}
 			>
@@ -48,9 +47,8 @@
 		{#each CATEGORIES as c (c)}
 			<button
 				type="button"
-				class="chip cat"
+				class={['chip cat', { on: filter.categories?.has(c) }]}
 				data-cat={c}
-				class:on={filter.categories?.has(c) ?? false}
 				aria-pressed={filter.categories?.has(c) ?? false}
 				onclick={() => toggleCategory(c)}
 			>

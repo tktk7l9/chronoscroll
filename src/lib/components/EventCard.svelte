@@ -51,11 +51,7 @@
 </script>
 
 <article
-	class="card {side}"
-	class:single
-	class:big={!!ev.svg}
-	class:highlighted
-	class:still={noIntro}
+	class={['card', side, { single, big: !!ev.svg, highlighted, still: noIntro }]}
 	data-cat={ev.category}
 	data-id={ev.id}
 	style:top="{top}px"

@@ -71,8 +71,7 @@
 			{#each ZOOM_STOPS as s (s.label)}
 				<button
 					type="button"
-					class="stop"
-					class:active={level === s.label}
+					class={['stop', { active: level === s.label }]}
 					style:bottom="calc({zoomToT(s.pxPerDay) * 100}% - 0.55em)"
 					onclick={() => onzoomto(s.pxPerDay)}
 					tabindex="-1"
