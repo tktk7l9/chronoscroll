@@ -141,6 +141,7 @@
 		name="description"
 		content="{coverage.from}から{coverage.to}までの国内外の歴史ニュース全{coverage.count}件を、ズームで詳しさが変わる縦スクロール年表で。"
 	/>
+	<link rel="canonical" href={absoluteUrl('/')} />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content="chronoscroll — 歴史ニュースの縦スクロール年表" />
 	<meta

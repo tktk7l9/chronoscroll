@@ -5,6 +5,7 @@ import { stubFetch, type Route } from '../test/fetch.ts';
 import { makeCollection, makeEvent, makeMeta } from '../test/fixtures.ts';
 import { TimelineData } from '#lib/state/data.svelte.js';
 import type { SearchRequest, SearchResponse } from '#lib/workers/search.worker.js';
+import { absoluteUrl } from '#lib/site.js';
 import Page from './+page.svelte';
 
 // A fresh store per test (the real module exports one shared instance)
@@ -103,6 +104,11 @@ describe('timeline page', () => {
 		expect(screen.getByText(/^全[\d,]+件$/)).toBeInTheDocument();
 		expect(await screen.findByRole('button', { name: /長野五輪開幕/ })).toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' })).toBeInTheDocument();
+	});
+
+	it('keeps one canonical URL whatever the shared link carries', () => {
+		open('/?e=1995-01-17-kobe&k=theme');
+		expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute('href', absoluteUrl('/'));
 	});
 
 	it('opens an event in the dialog, follows a related link, and clears ?e= on close', async () => {
