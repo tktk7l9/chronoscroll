@@ -20,10 +20,10 @@
     "deploy:check": "echo assets: $(find build -type f | wc -l) / pages: $(ls build-e | wc -l)"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/client-s3": "^3.1196.0",
     "@cloudflare/workers-types": "^5.20261217.1",
     "@sveltejs/adapter-static": "^4.0.2",
-    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/kit": "^3.6.0",
     "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/jest-dom": "^8.0.0",
@@ -42,7 +42,7 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.0.0",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
